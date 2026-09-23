@@ -1,0 +1,93 @@
+# Biome Trust — website (non-home pages)
+
+## What this is
+The Biome Trust site, built from the Figma wireframe board
+[Biome Website Wireframe](https://www.figma.com/board/uOrIWlCiUKRR5TD4WaM3uE/Biome-Website-Wireframe).
+
+**The home page stays on Squarespace at biometrust.earth.** Everything else lives here and is
+served from GitHub Pages. The header's logo links back to the Squarespace home; nothing in this
+repo tries to be the home page. `index.html` is a private contents page for review only — it
+carries `noindex`.
+
+## Stack
+Hand-written static HTML. No framework, no bundler, no build step. GitHub Pages serves root, so
+**the file in the repo is the file served** — prove any prod question with a byte-diff.
+
+## Pages
+| File | Wireframe frame | State |
+|---|---|---|
+| `index.html` | — | Review contents page (`noindex`) |
+| `about.html` | ABOUT | Purpose · Philosophy · Collaborators · Partners · CTA |
+| `our-work.html` | INITIATIVES | Mangaroa · Ma Earth · Gifts, each with 4 cards |
+| `gifts.html` | GIFTS | 2 featured stories + 68-giftee filterable directory |
+| `connect.html` | CONNECT | Contact form + newsletter opt-in |
+| `mangaroa-farms.html` | Mangaroa Farms Brochure | Land cover, 9 offerings, year in figures |
+| `ma-earth.html` | Ma Earth Brochure | Funding gap, rounds timeline, Round 3, highlights |
+| `earth-fellows.html` | Earth Fellows Page | What it is + cohort grid |
+
+## Shared chrome — the one rule that matters
+The header and footer are **not** hand-edited per page. They live in `scripts/chrome.mjs`
+and are written between `<!--CHROME:HEAD-->` / `<!--CHROME:FOOT-->` markers in every page.
+
+```bash
+node scripts/chrome.mjs
+```
+
+Change the nav, footer or social links **in that script**, then run it. Editing the markup inside
+the markers by hand will be silently overwritten on the next run. Everything between the markers
+is generated; everything outside them is yours.
+
+This keeps complete static HTML in the repo (crawlable, works without JS) while having one source
+for the chrome. It is not a build step — pages are valid and servable whether or not you run it.
+
+## Sources of truth
+- **Structure:** the Figma wireframe board (link above).
+- **Copy and figures:** the [Impact Report 2026](https://biome-trust.github.io/biome-impact-report-2026/)
+  (`biome-impact-report-2026/index.html` in the workspace). Every fact on this site is lifted from
+  it verbatim. Never paraphrase client copy from memory — read it.
+- **Giftee data:** `js/gifts-data.js`, 68 orgs extracted from the report's directory, which itself
+  was pulled from the live biometrust.earth/gifts. Re-extract rather than hand-editing.
+- **Design:** palette and band rhythm from the Impact Report; type scale, editorial feature blocks
+  and directory chrome from `biome giftees page/biome-gifts-page-v2.html`.
+
+## Design decisions
+- **One stylesheet, `css/site.css`.** Tokens at the top. Change it there or not at all.
+- **Palette** is the report's (`--green-dark #1e3a1f`, `--tan #c8a96e`, `--sage #849e8c`,
+  `--cream #faf7f2`) crossed with the gifts page's warm neutrals (`--ink #23221e`, `--line #e6e4dd`),
+  so all three Biome web properties read as one family.
+- **Type:** Tiempos Headline (local woff2) for headings, Cormorant Garamond for pull quotes,
+  Inter for everything else — the gifts page pairing.
+- **Band rhythm:** never two full-bleed image bands back to back. An image band is always
+  separated by a paper, cream or deep band. Inherited from the report; keep it.
+- **Section anatomy:** eyebrow → serif h2 → lede → content. Copy an existing block rather than
+  inventing new markup. Every section carries an anchor id.
+
+## Placeholders — never guess a fact
+Unverified copy and figures carry a `.tk` span (tan highlight) and a `.note` line saying exactly
+what is needed. `grep -c 'class="tk"' *.html` is the honest measure of how finished this is.
+
+Current count: **34** across 8 pages. The bulk is `about.html` (14 collaborator slots) and
+`earth-fellows.html` (10 cohort slots).
+
+## Gotchas
+- **`img/biome-trust-logo.png` is a pure white PNG.** It was made for the report's dark bands. On
+  the light header it is invisible, so `.brand img` knocks it back with `filter: brightness(0)`.
+  If a dark-on-transparent logo ever arrives, drop the filter. The footer sits on `--green-dark`
+  and uses the white original unfiltered.
+- **UNDERGROUND carousel images are hotlinked** from the festival's own Squarespace CDN. Confirm
+  usage rights or host copies here before launch.
+- **Pillar naming is unresolved.** Three different sets are in play: the wireframe says
+  *Regeneration · Wellbeing · Education*; the wiki client page says *Environment · Education ·
+  Wellbeing*; the Impact Report says *Environment · Education · Health*. The report's wording is
+  used, flagged with a `.note` on `about.html`. Confirm before launch.
+- **Headless Chrome `--window-size=390` does not emulate a phone.** It renders at desktop CSS width
+  and crops, which looks like broken mobile layout but isn't. Use the browser pane's mobile preset
+  (real device emulation) to check responsive behaviour.
+- The workspace path contains a space, so the preview tool cannot resolve `.claude/launch.json`
+  from the parent. Serve with `python3 -m http.server 4340` from this folder.
+
+## Local preview
+```bash
+cd "/Users/g/Desktop/Workspace AI/biome-trust-site" && python3 -m http.server 4340
+```
+Then <http://localhost:4340/index.html>.
