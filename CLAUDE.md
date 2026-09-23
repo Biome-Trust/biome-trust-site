@@ -76,6 +76,10 @@ Current count: **34** across 8 pages. The bulk is `about.html` (14 collaborator 
   and uses the white original unfiltered.
 - **UNDERGROUND carousel images are hotlinked** from the festival's own Squarespace CDN. Confirm
   usage rights or host copies here before launch.
+- **Two images in `img/` are not photographs and should not be used as such.** `mangaroa.jpg` is a
+  flat green swatch, and `kaupapa.jpg` is a flat green texture — both read as a colour block in a
+  card. `maearth-band.jpg` is a logo lockup, fine on a small card but wrong behind a hero gradient.
+  All three were swapped out for real frames; check any new image before wiring it in.
 - **Pillar naming is unresolved.** Three different sets are in play: the wireframe says
   *Regeneration · Wellbeing · Education*; the wiki client page says *Environment · Education ·
   Wellbeing*; the Impact Report says *Environment · Education · Health*. The report's wording is
