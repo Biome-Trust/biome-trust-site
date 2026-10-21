@@ -92,6 +92,6 @@ Current count: **34** across 8 pages. The bulk is `about.html` (14 collaborator 
 
 ## Local preview
 ```bash
-cd "/Users/g/Desktop/Workspace AI/biome-trust-site" && python3 -m http.server 4340
+cd "/Users/g/Desktop/Workspace AI/BIOME TRUST/biome-trust-site" && python3 -m http.server 4340
 ```
 Then <http://localhost:4340/index.html>.
