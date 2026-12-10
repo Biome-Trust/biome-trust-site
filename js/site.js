@@ -83,3 +83,61 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: .25 }).observe(slot);
   });
 })();
+
+/* Footer newsletter signup -> Klaviyo.
+   Uses Klaviyo's client endpoint, which authenticates with the PUBLIC company
+   id (UZXSkU). That key is designed to be in page source; it can only create
+   subscriptions, never read them, so nothing secret ships here.
+   List UXun9v, "Email List", single opt-in. */
+(() => {
+  const form = document.getElementById('nl-form');
+  if (!form) return;
+  const email = document.getElementById('nl-email');
+  const status = document.getElementById('nl-status');
+  const button = form.querySelector('button');
+  const COMPANY = 'UZXSkU';
+  const LIST = 'UXun9v';
+
+  const say = (msg, bad) => {
+    status.textContent = msg;
+    status.style.color = bad ? '#f0c9b4' : '#a9b8a7';
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const value = (email.value || '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+      say('That email address does not look right. Check it and try again.', true);
+      email.focus();
+      return;
+    }
+    button.disabled = true;
+    say('Signing you up…');
+    try {
+      const res = await fetch(
+        'https://a.klaviyo.com/client/subscriptions/?company_id=' + COMPANY, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', revision: '2024-10-15' },
+          body: JSON.stringify({
+            data: {
+              type: 'subscription',
+              attributes: {
+                profile: { data: { type: 'profile', attributes: { email: value } } }
+              },
+              relationships: { list: { data: { type: 'list', id: LIST } } }
+            }
+          })
+        });
+      if (res.status === 202) {
+        form.reset();
+        say('You are on the list. Thank you.');
+      } else {
+        say('That did not go through. Please try again, or email contact@biometrust.earth.', true);
+      }
+    } catch (err) {
+      say('That did not go through. Please try again, or email contact@biometrust.earth.', true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();

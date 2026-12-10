@@ -49,12 +49,11 @@ ${NAV.map(([label, href]) => `        <a href="${href}">${label}</a>`).join('\n'
     <div>
       <h4>Stay close</h4>
       <p class="fine" style="color:#a9b8a7;margin-bottom:14px">Occasional stories and updates from Biome Trust and the projects we back.</p>
-      <form class="foot-form" action="https://biometrust.earth/newsletter" method="get" target="_blank" rel="noopener">
-        <input type="text" name="first" placeholder="First name" aria-label="First name" autocomplete="given-name">
-        <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email">
+      <form class="foot-form" id="nl-form" novalidate>
+        <input type="email" id="nl-email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
         <button class="btn btn-tan" type="submit">Sign up</button>
       </form>
-      <p class="note" style="color:#a9b8a7">Not wired to Klaviyo yet — the button opens the sign-up form on biometrust.earth.</p>
+      <p class="note nl-status" id="nl-status" role="status" aria-live="polite" style="color:#a9b8a7"></p>
       <div class="foot-social">
         <a href="https://www.instagram.com/biometrust.earth/" target="_blank" rel="noopener" aria-label="Instagram">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>

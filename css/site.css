@@ -111,19 +111,24 @@ p { margin: 0 0 18px; }
 /* ---------- header ---------- */
 .site-head {
   position: sticky; top: 0; z-index: 90;
-  background: rgba(250, 247, 242, .92);
+  background: rgba(244, 245, 244, .92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
 .site-head .wrap {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; padding: 12px var(--gut);
-  max-width: none;
+  gap: 20px;
+  /* the band's inner column is --page wide inside a --gut gutter, so the header
+     box is that width plus both gutters. The logo then starts on the same
+     vertical as the left-aligned text below it, at every width. */
+  max-width: calc(var(--page) + var(--gut) * 2);
+  margin-inline: auto;
+  padding: 19px var(--gut);
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 /* The supplied logo is a white PNG, made for the dark bands in the Impact Report.
    On the light header it has to be knocked back to ink. */
-.brand img { height: 42px; width: auto; filter: brightness(0); opacity: .86; }
+.brand img { height: 52px; width: auto; filter: brightness(0); opacity: .86; }
 .brand span {
   font-family: var(--serif); font-size: 17px; letter-spacing: .01em; color: var(--ink);
 }
