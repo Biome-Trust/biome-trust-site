@@ -1,0 +1,5 @@
+# Biome Trust site, pre-launch. The copy still carries placeholder content,
+# so this build is deliberately kept out of search engines and AI crawlers.
+# Delete this file and the noindex metas in the HTML when the content lands.
+User-agent: *
+Disallow: /
