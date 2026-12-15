@@ -85,8 +85,9 @@ for the chrome. It is not a build step — pages are valid and servable whether 
 Unverified copy and figures carry a `.tk` span (tan highlight) and a `.note` line saying exactly
 what is needed. `grep -c 'class="tk"' *.html` is the honest measure of how finished this is.
 
-Current count: **34** across 8 pages. The bulk is `about.html` (14 collaborator slots) and
-`earth-fellows.html` (10 cohort slots).
+Current count: **29** across 4 pages (about 16, earth-fellows 10, our-work 2, ma-earth 1).
+The bulk is `about.html`, where the 14 collaborator portraits and names are real but every
+**role** is still a placeholder, and `earth-fellows.html` (10 cohort slots).
 
 ## Gotchas
 - **`img/biome-trust-logo.png` is a pure white PNG.** It was made for the report's dark bands. On
@@ -110,7 +111,24 @@ Current count: **34** across 8 pages. The bulk is `about.html` (14 collaborator 
   from the parent. Serve with `python3 -m http.server 4340` from this folder.
 
 ## Local preview
+Any static server from the repo root will do:
 ```bash
-cd "/Users/g/Desktop/Workspace AI/BIOME TRUST/biome-trust-site" && python3 -m http.server 4340
+python3 -m http.server 4340
 ```
 Then <http://localhost:4340/index.html>.
+
+On G's Mac the repo sits at `/Users/g/Desktop/Workspace AI/BIOME TRUST/biome-trust-site`, and
+that path contains a space, which is why the preview tool cannot resolve `.claude/launch.json`
+from the parent. Neither detail applies anywhere else.
+
+## Working on this from claude.ai/code
+The repo is public, so a cloud session can clone it without the Claude GitHub App. Cloud
+sessions work on a branch and open a pull request rather than pushing to `main`, so nothing
+reaches the live site until that PR is merged. Two things to know before editing from there:
+
+- **Run `node scripts/chrome.mjs` after any nav or footer change**, same as locally. There is no
+  CI doing it for you, and hand-edited chrome is silently overwritten on the next run.
+- **There is no build step and no tests.** The check that matters is that every internal `href`
+  and `src` resolves, and that each page still has exactly one `.site-head` and one `.site-foot`.
+
+Deployment is GitHub Pages from `main`, so merging a PR publishes it, usually within a minute.
