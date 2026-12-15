@@ -147,3 +147,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   });
 })();
+
+/* Footer year, matching the Impact Report's footer. */
+(() => {
+  const el = document.getElementById('foot-year');
+  if (el) el.textContent = new Date().getFullYear();
+})();
