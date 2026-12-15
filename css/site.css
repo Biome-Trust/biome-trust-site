@@ -814,3 +814,101 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 }
 @media (max-width: 560px) { .pitem > p { padding-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .pchev, .pitem summary { transition: none; } }
+
+/* ---------- newsletter ----------
+   Issue index + the post pages. The .bt-nl rules below are the live site's own
+   newsletter stylesheet, carried over so each issue renders exactly as it does
+   on biometrust.earth, with the colours swapped for the site's tokens. */
+
+/* index: previous issues */
+.issues { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: clamp(20px, 2.6vw, 34px); margin-top: 30px; }
+.issue { text-decoration: none; color: inherit; display: block; }
+.issue-img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--green-pale); }
+.issue-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s var(--ease); }
+.issue:hover .issue-img img { transform: scale(1.035); }
+.issue-date { font-family: var(--sans); font-size: 11.5px; font-weight: 500; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--sage); margin: 14px 0 5px; }
+.issue h3 { font-family: var(--serif); font-size: clamp(17px, 1.7vw, 20px); line-height: 1.3;
+  font-weight: 500; letter-spacing: -.01em; margin: 0; transition: color var(--beat) var(--ease); }
+.issue:hover h3 { color: var(--green-mid); }
+.nl-wide { max-width: 480px; margin-top: 26px; }
+
+/* post page */
+.post { padding: clamp(46px, 7vh, 86px) var(--gut) clamp(40px, 6vh, 72px); }
+.post-head { max-width: 680px; margin: 0 auto clamp(34px, 5vh, 54px); text-align: center; }
+.post-head .eyebrow { margin-bottom: 14px; }
+.post-head .eyebrow a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.post-head h1 { font-size: clamp(29px, 3.8vw, 46px); line-height: 1.17; letter-spacing: -.012em; margin: 0; }
+.post-date { font-family: var(--sans); font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-mute); margin: 16px 0 0; }
+
+/* the newsletter body itself */
+.bt-nl { max-width: 680px; margin: 0 auto; color: var(--green-dark); font-size: 17px; line-height: 1.7; }
+.bt-nl * { box-sizing: border-box; }
+.bt-nl p { margin: 0 0 1.1em; }
+.bt-nl a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 2px; }
+.bt-nl .bt-sec { margin: 0 0 40px; }
+.bt-nl h2, .bt-nl h3, .bt-nl h4 { color: var(--green-dark); }
+.bt-nl h3, .bt-nl .bt-h3 { font-family: var(--sans); font-size: 20px; line-height: 28px; font-weight: 700;
+  letter-spacing: normal; text-transform: none; margin: 0 0 6px; }
+.bt-nl h2, .bt-nl .bt-h2 { text-align: center; font-size: 2em; line-height: 1.2; margin: 56px 0 28px; }
+.bt-nl .bt-hi { text-align: center; font-family: var(--serif); font-weight: 500; font-size: 1.7em;
+  line-height: 1.2; margin: 0 0 20px; }
+.bt-nl figure { margin: 0 0 40px; }
+.bt-nl figure img { display: block; width: 100%; height: auto; margin: 0; border-radius: 3px; }
+.bt-nl figure a { text-decoration: none; }
+.bt-nl .bt-stack figure { margin: 0; }
+.bt-nl .bt-stack { margin: 0 0 40px; }
+.bt-nl figcaption { font-size: 15px; line-height: 1.5; color: var(--ink-mute); text-align: center; margin-top: 14px; }
+.bt-nl figcaption a { color: var(--ink-mute); }
+.bt-nl blockquote { font-family: var(--serif); font-size: clamp(21px, 2.4vw, 27px); line-height: 1.35;
+  font-style: italic; text-align: center; margin: 0 0 40px; padding: 0 clamp(0px, 3vw, 36px); }
+.bt-nl hr { border: 0; border-top: 1px solid var(--line); margin: 0 0 40px; }
+.bt-nl ul, .bt-nl ol { margin: 0 0 1.1em; padding-left: 1.2em; }
+.bt-nl li { margin: 0 0 4px; }
+.bt-nl .bt-cta { text-align: center; margin: 0 0 48px; }
+.bt-nl .bt-btn { display: inline-block; width: 100%; max-width: 480px; padding: 20px 16px;
+  border: 2px solid var(--green-dark); border-radius: 4px; font-family: var(--sans); font-size: 14px;
+  line-height: 1.2; font-weight: 600; letter-spacing: 1.6px; text-align: center;
+  text-decoration: none; color: var(--green-dark); transition: background var(--beat) var(--ease), color var(--beat) var(--ease); }
+.bt-nl .bt-btn:hover { background: var(--green-dark); color: #fff; }
+.bt-nl .bt-btn.bt-sm { max-width: 220px; }
+.bt-nl .bt-list { list-style: none; margin: 0 0 40px; padding: 0; }
+.bt-nl .bt-list li { margin: 0 0 1.1em; padding: 0; }
+.bt-nl .bt-ways { margin: 0 0 1.1em; padding-left: 1.2em; }
+.bt-nl .bt-ways li { margin: 0 0 4px; }
+@media (max-width: 640px) { .bt-nl { font-size: 16px; } .bt-nl h2, .bt-nl .bt-h2 { font-size: 1.7em; } }
+
+/* older / newer */
+.postnav { max-width: var(--page); margin: 0 auto; padding: clamp(34px, 5vh, 58px) var(--gut) clamp(50px, 8vh, 86px);
+  display: flex; flex-wrap: wrap; gap: clamp(18px, 3vw, 40px); justify-content: space-between;
+  border-top: 1px solid var(--line); }
+.postnav a { flex: 1 1 240px; max-width: 420px; text-decoration: none; color: inherit;
+  font-family: var(--serif); font-size: clamp(17px, 1.7vw, 20px); line-height: 1.3;
+  transition: color var(--beat) var(--ease); }
+.postnav a:hover { color: var(--green-mid); }
+.postnav .pn-prev { text-align: right; }
+.postnav span { display: block; font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--sage); margin-bottom: 7px; }
+@media (max-width: 560px) { .postnav .pn-prev { text-align: left; } }
+
+/* Signup form on a light background (newsletter hero). The dark-band and footer
+   variants already have their own rules; this is the base they override. */
+.nl-form { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.nl-form input {
+  flex: 1 1 220px; min-width: 0; padding: 14px 18px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--white); color: var(--ink);
+  font: inherit; font-size: 15px;
+}
+.nl-form input::placeholder { color: var(--sage); }
+.nl-form input:focus { outline: none; border-color: var(--green-mid); }
+.nl-form .nl-btn {
+  padding: 14px 30px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--green-dark); color: #fff;
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  transition: background var(--beat) var(--ease);
+}
+.nl-form .nl-btn:hover { background: var(--green-mid); }
+.nl-status { font-size: 14px; margin: 12px 0 0; }
+.nl-status:empty { margin: 0; }

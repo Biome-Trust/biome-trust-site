@@ -21,8 +21,12 @@ const NAV = [
     ['Ma Earth', 'ma-earth.html'],
   ]],
   ['Gifts', 'gifts.html'],
+  ['Newsletter', 'newsletter.html'],
   ['Connect', 'connect.html'],
 ];
+
+// Directories below the root that also hold pages carrying the chrome markers.
+const SUBDIRS = ['newsletter'];
 
 const chevron =
   '<svg class="sub-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" ' +
@@ -122,13 +126,29 @@ const between = (src, tag, body) => {
   return { src: src.replace(re, `$1\n${body}\n$2`), ok: true };
 };
 
+// Pages one level down (newsletter/*.html) need every chrome link and image
+// walked back up a directory. The chrome markup only ever uses site-root-relative
+// paths, so prefixing is enough — no page-by-page special cases.
+const upOne = body => body
+  .replace(/(href|src)="(?!https?:|\/\/|#|mailto:|\.\.\/)([^"]+)"/g, '$1="../$2"');
+
+// Root pages, then each subdirectory that holds pages.
+const pages = [
+  ...fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).map(f => [f, 0]),
+  ...SUBDIRS.flatMap(d => fs.existsSync(path.join(ROOT, d))
+    ? fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.html')).map(f => [`${d}/${f}`, 1])
+    : []),
+];
+
 let touched = 0;
-for (const file of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
+for (const [file, depth] of pages) {
   const full = path.join(ROOT, file);
   const original = fs.readFileSync(full, 'utf8');
+  const head = depth ? upOne(HEAD) : HEAD;
+  const foot = depth ? upOne(FOOT) : FOOT;
   let out = original;
-  const h = between(out, 'HEAD', HEAD); out = h.src;
-  const f = between(out, 'FOOT', FOOT); out = f.src;
+  const h = between(out, 'HEAD', head); out = h.src;
+  const f = between(out, 'FOOT', foot); out = f.src;
   if (!h.ok || !f.ok) { console.warn(`  ! ${file} — missing ${!h.ok ? 'HEAD' : ''}${!h.ok && !f.ok ? ' and ' : ''}${!f.ok ? 'FOOT' : ''} markers`); continue; }
   if (out !== original) { fs.writeFileSync(full, out); touched++; console.log(`  ✓ ${file}`); }
 }
