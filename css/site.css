@@ -783,3 +783,34 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 @media (prefers-reduced-motion: reduce) {
   .subnav, .sub-chev { transition: none; }
 }
+
+/* ---------- principles accordion ----------
+   The five giving principles as twirl-downs. Native <details>/<summary>, so
+   it works with the keyboard and without JavaScript. */
+.pacc { margin-top: 24px; border-top: 1px solid var(--line); max-width: 760px; }
+.pitem { border-bottom: 1px solid var(--line); }
+.pitem summary {
+  display: flex; align-items: center; gap: 16px;
+  padding: 17px 2px; cursor: pointer; list-style: none;
+  transition: color var(--beat) var(--ease);
+}
+.pitem summary::-webkit-details-marker { display: none; }
+.pitem summary:hover { color: var(--green-mid); }
+.pitem summary:focus-visible { outline: 2px solid var(--green-mid); outline-offset: 2px; border-radius: 2px; }
+.pitem .no {
+  flex: none; font-size: 12px; font-weight: 600; letter-spacing: .12em;
+  color: var(--sage); font-variant-numeric: tabular-nums;
+}
+.pitem .pt {
+  flex: 1 1 auto; font-family: var(--serif); font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.3; letter-spacing: -.01em;
+}
+.pchev { flex: none; opacity: .55; transition: transform var(--beat) var(--ease); }
+.pitem[open] .pchev { transform: rotate(-180deg); }
+.pitem[open] .pt { color: var(--green-dark); }
+.pitem > p {
+  margin: 0 0 20px; padding-left: 40px; max-width: 58ch;
+  color: var(--ink-mute); font-size: 16px; line-height: 1.6;
+}
+@media (max-width: 560px) { .pitem > p { padding-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .pchev, .pitem summary { transition: none; } }
