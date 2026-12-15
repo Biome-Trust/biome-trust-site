@@ -283,10 +283,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 /* ---------- three purposes ---------- */
 .purposes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(18px, 2.6vw, 32px); margin-top: 28px; }
 .purpose img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: 4px; }
-.purpose .bar { display: block; height: 3px; width: 54px; background: var(--green-mid); margin: 18px 0 12px; }
-.purpose.edu .bar { background: var(--tan); }
-.purpose.health .bar { background: var(--sage); }
-.purpose h4 { font-family: var(--serif); font-size: clamp(21px, 2.3vw, 27px); font-weight: 400; margin: 0 0 8px; }
+.purpose h4 { font-family: var(--serif); font-size: clamp(21px, 2.3vw, 27px); font-weight: 400; margin: 20px 0 8px; }
 .purpose p { font-size: 15px; line-height: 1.55; color: var(--ink-mute); margin: 0; }
 
 /* ---------- stat grids ---------- */
