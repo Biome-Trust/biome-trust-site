@@ -154,24 +154,62 @@ document.addEventListener('DOMContentLoaded', () => {
   if (el) el.textContent = new Date().getFullYear();
 })();
 
-/* Overlay header. On a page that opts in with <body class="hero-top">, the
-   chrome sits transparent on the hero photo. Once the hero has scrolled past,
-   .solid puts the normal light header back so the links stay readable.
-   A sentinel at the end of the hero drives it, so there is no scroll handler. */
+/* Overlay header. On a page that opts in with <body class="hero-top">:
+
+     over the hero   transparent, white logo and links
+     scrolling down  folds up out of the way
+     scrolling up    drops back down, white background, ink logo and links
+
+   One rAF-throttled scroll listener drives all three. The header keeps
+   position: sticky, so hiding it is just a transform. */
 (() => {
   if (!document.body.classList.contains('hero-top')) return;
   const head = document.querySelector('.site-head');
   const hero = document.querySelector('.hero-image');
+  const nav = document.querySelector('.site-nav');
   if (!head || !hero) return;
 
-  const headH = () => head.getBoundingClientRect().height;
+  // Where the hero ends, in page coordinates. Measured rather than assumed,
+  // because the hero is pulled up under the header by a negative margin.
+  let heroEnd = 0;
+  let headH = 0;
+  const measure = () => {
+    heroEnd = hero.getBoundingClientRect().bottom + window.scrollY;
+    headH = head.getBoundingClientRect().height;
+  };
+  measure();
+  addEventListener('resize', measure);
 
-  if (!('IntersectionObserver' in window)) { head.classList.add('solid'); return; }
+  const JITTER = 6;      // ignore sub-pixel and trackpad noise
+  let last = window.scrollY;
+  let ticking = false;
 
-  // Fires when the bottom of the hero reaches the bottom of the header.
-  const io = new IntersectionObserver(
-    ([e]) => head.classList.toggle('solid', !e.isIntersecting),
-    { rootMargin: `-${Math.round(headH())}px 0px 0px 0px`, threshold: 0 }
-  );
-  io.observe(hero);
+  const apply = () => {
+    ticking = false;
+    const y = Math.max(0, window.scrollY);
+    const delta = y - last;
+
+    // Still over the hero: transparent, and always on screen.
+    if (y < heroEnd - headH) {
+      head.classList.remove('solid', 'hide');
+      last = y;
+      return;
+    }
+
+    head.classList.add('solid');
+
+    // Keep it put while the mobile menu is open, or the menu would leave with it.
+    if (nav && nav.classList.contains('open')) { last = y; return; }
+
+    if (Math.abs(delta) > JITTER) {
+      head.classList.toggle('hide', delta > 0);
+      last = y;
+    }
+  };
+
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+  }, { passive: true });
+
+  apply();
 })();

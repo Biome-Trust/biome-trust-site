@@ -922,8 +922,12 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
   background: transparent;
   backdrop-filter: none;
   border-bottom-color: transparent;
-  transition: background var(--beat) var(--ease), border-color var(--beat) var(--ease);
+  transform: translateY(0);
+  transition: transform .34s var(--ease), background var(--beat) var(--ease),
+              border-color var(--beat) var(--ease);
 }
+/* Folded up out of the way on the way down the page. */
+.hero-top .site-head.hide { transform: translateY(-100%); }
 .hero-top .site-head .brand img { filter: brightness(0) invert(1); opacity: 1; }
 .hero-top .site-head .brand span { color: #fff; }
 .hero-top .site-nav > a,
@@ -964,4 +968,8 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
   .hero-top .site-nav.open .nav-item > a { color: var(--ink-soft); }
   .hero-top .site-nav.open a[aria-current="page"] { color: var(--green-dark); border-bottom-color: var(--tan); }
 }
-@media (prefers-reduced-motion: reduce) { .hero-top .site-head { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  /* No sliding, and never folded away — the header just stays put. */
+  .hero-top .site-head { transition: none; }
+  .hero-top .site-head.hide { transform: none; }
+}
