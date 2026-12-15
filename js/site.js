@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const say = (msg, bad) => {
     if (!status) return;
     status.textContent = msg;
-    status.style.color = bad ? '#f0c9b4' : '#a9b8a7';
+    status.classList.toggle('is-error', !!bad);
   };
 
   form.addEventListener('submit', async e => {

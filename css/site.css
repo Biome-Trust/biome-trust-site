@@ -216,6 +216,9 @@ p { margin: 0 0 18px; }
   text-decoration: none;
 }
 .site-link:hover { text-decoration: underline; }
+/* Inline in a paragraph it is part of the sentence, so it takes the
+   surrounding size rather than the standalone 14px. */
+.lede .site-link, p .site-link { font-size: inherit; }
 
 .pill {
   display: inline-flex; align-items: center; gap: 5px;
@@ -402,27 +405,38 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 .gf-empty { display: none; font-size: 15px; color: var(--ink-mute); padding: 40px 0; }
 
 /* ---------- collaborator / logo grids ---------- */
-.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: clamp(14px, 1.8vw, 24px); margin-top: 28px; }
+/* Five across, so 14 collaborators fall 5 / 5 / 4. Fixed count rather than
+   auto-fill, which drifted to six at wide widths. */
+.people { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: 28px; }
+@media (max-width: 900px) { .people { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .people { grid-template-columns: repeat(2, 1fr); } }
 .person img, .person .slot {
   aspect-ratio: 1; width: 100%; object-fit: cover; border-radius: 3px;
   filter: grayscale(1); background: var(--green-pale);
   display: flex; align-items: center; justify-content: center;
 }
 .person .slot { color: var(--sage); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
-.person h4 { font-family: var(--sans); font-size: 14.5px; font-weight: 600; margin: 11px 0 2px; }
-.person p { font-size: 13px; line-height: 1.45; color: var(--ink-mute); margin: 0; }
+.person h4 { font-family: var(--sans); font-size: 14.5px; font-weight: 600; margin: 11px 0 0; }
 
-.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: 28px; }
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: 34px; align-items: center; }
+
+/* A section that centres its own text. The measure-limited paragraphs need
+   their auto margins back, or they stay pinned left inside a wider column. */
+.centred { text-align: center; }
+.centred .measure, .centred .lede { margin-inline: auto; }
 .logo-slot {
-  background: var(--white); border: 1px solid var(--line); border-radius: 4px;
-  aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
-  padding: 18px; text-align: center;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px; text-align: center;
   font-size: 14px; font-weight: 500; color: var(--ink-mute);
   text-decoration: none;
-  transition: border-color var(--beat) var(--ease);
 }
-.logo-slot:hover { border-color: var(--sage); }
-.logo-slot img { max-height: 100%; width: auto; object-fit: contain; }
+/* The marks sit straight on the band: no card, no rule, greyscale. */
+.logo-slot img {
+  max-height: 52px; max-width: 100%; width: auto; object-fit: contain;
+  filter: grayscale(1); opacity: .66;
+  transition: opacity var(--beat) var(--ease);
+}
+.logo-slot:hover img { opacity: 1; }
 
 /* ---------- forms ---------- */
 .form { display: grid; gap: 16px; max-width: 560px; margin-top: 28px; }
@@ -476,6 +490,8 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 .site-foot .nl-form input:focus { outline: 2px solid var(--sage); outline-offset: 1px; border-color: transparent; }
 .site-foot .nl-btn { padding: 13px 24px; border-radius: 4px; font-size: 14.5px; }
 .site-foot .nl-status { color: #b4b4b4; font-size: 13.5px; margin: 12px 0 0; max-width: 420px; min-height: 0; }
+/* The footer is still the dark band, so its error state needs a light red. */
+.site-foot .nl-status.is-error { color: #f0c9b4; }
 
 .nl-btn {
   flex: 0 0 auto; border: 0; border-radius: 999px;
@@ -592,28 +608,44 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 }
 
 /* ---------- newsletter band ----------
-   The leaf photograph from the live site's footer, sunk into the deep green.
-   The image sits under a vertical gradient that returns to solid green at the
-   top and bottom edges, so the band still butts cleanly onto its neighbours
-   instead of ending on a hard crop. */
-.band-deep.cta-band { position: relative; overflow: hidden; isolation: isolate; }
+   The leaf photograph from the live site's footer, on white, as the live site
+   shows it. The image is already a pale grey leaf fading to white at the top,
+   so no tinting is needed — it only needs a white gradient at the edges so the
+   band butts cleanly onto its neighbours instead of ending on a hard crop.
+
+   This band is .band-deep for its markup history, but it no longer reads as
+   the deep green bar: everything inside it is overridden to ink on white. */
+.band-deep.cta-band { position: relative; overflow: hidden; isolation: isolate;
+  background: #fff; color: var(--ink); }
 .band-deep.cta-band::before,
 .band-deep.cta-band::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .band-deep.cta-band::before {
   background: url("../img/footer-leaf-bg.jpg") center / cover no-repeat;
-  opacity: .28;
+  opacity: .85;
   z-index: -2;
 }
 .band-deep.cta-band::after {
   background:
     linear-gradient(180deg,
-      var(--green-dark) 0%,
-      rgba(30, 58, 31, .55) 28%,
-      rgba(30, 58, 31, .55) 72%,
-      var(--green-dark) 100%);
+      #fff 0%,
+      rgba(255, 255, 255, .30) 30%,
+      rgba(255, 255, 255, .30) 66%,
+      rgba(255, 255, 255, .88) 100%);
   z-index: -1;
 }
-.cta-band .btn-tan { box-shadow: 0 2px 14px -6px rgba(0, 0, 0, .45); }
+.band-deep.cta-band h1,
+.band-deep.cta-band h2,
+.band-deep.cta-band h3 { color: var(--ink); }
+.band-deep.cta-band .lede { color: var(--ink-mute); }
+.band-deep.cta-band .eyebrow { color: var(--sage); }
+.band-deep.cta-band .note { color: var(--ink-mute); }
+
+/* Black button, per the white treatment. */
+.cta-band .btn-tan {
+  background: var(--ink); border-color: var(--ink); color: #fff;
+  box-shadow: 0 2px 14px -8px rgba(0, 0, 0, .5);
+}
+.cta-band .btn-tan:hover { background: #000; border-color: #000; color: #fff; }
 
 /* ---------- home page ----------
    A port of the live Squarespace homepage: a single statement, one tall
@@ -728,12 +760,13 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 .cta-inline .nl-form { margin: 0; flex: 1 1 320px; max-width: 470px; display: flex; flex-wrap: wrap; gap: 10px; }
 .cta-inline .nl-form input {
   flex: 1 1 200px; min-width: 0; padding: 14px 18px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .42); background: transparent;
-  color: #fff; font: inherit; font-size: 15px;
+  border: 1px solid rgba(35, 34, 30, .26); background: rgba(255, 255, 255, .72);
+  color: var(--ink); font: inherit; font-size: 15px;
 }
-.cta-inline .nl-form input::placeholder { color: rgba(255, 255, 255, .70); }
-.cta-inline .nl-form input:focus { outline: 2px solid #fff; outline-offset: 2px; border-color: transparent; }
-.cta-inline .nl-btn { padding: 14px 30px; }
+.cta-inline .nl-form input::placeholder { color: rgba(35, 34, 30, .52); }
+.cta-inline .nl-form input:focus { outline: 2px solid var(--ink); outline-offset: 2px; border-color: transparent; }
+.cta-inline .nl-form .nl-btn { padding: 14px 30px; background: var(--ink); border-color: var(--ink); color: #fff; }
+.cta-inline .nl-form .nl-btn:hover { background: #000; border-color: #000; }
 .cta-inline .nl-status { margin: 10px 0 0; flex-basis: 100%; text-align: right; }
 
 @media (max-width: 680px) {
@@ -910,8 +943,9 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
   transition: background var(--beat) var(--ease);
 }
 .nl-form .nl-btn:hover { background: var(--green-mid); }
-.nl-status { font-size: 14px; margin: 12px 0 0; }
+.nl-status { font-size: 14px; margin: 12px 0 0; color: var(--ink-mute); }
 .nl-status:empty { margin: 0; }
+.nl-status.is-error { color: #8c3b1e; }
 
 /* ---------- overlay header (body.hero-top) ----------
    The hero runs to the top of the window and the chrome sits on it: no

@@ -85,11 +85,19 @@ for the chrome. It is not a build step — pages are valid and servable whether 
 Unverified copy and figures carry a `.tk` span (tan highlight) and a `.note` line saying exactly
 what is needed. `grep -c 'class="tk"' *.html` is the honest measure of how finished this is.
 
-Current count: **29** across 4 pages (about 16, earth-fellows 10, our-work 2, ma-earth 1).
-The bulk is `about.html`, where the 14 collaborator portraits and names are real but every
-**role** is still a placeholder, and `earth-fellows.html` (10 cohort slots).
+Current count: **15** across 4 pages (earth-fellows 10, about 2, our-work 2, ma-earth 1).
+The bulk is `earth-fellows.html` (10 cohort slots). The collaborator grid on `about.html` no
+longer carries roles at all, so its two remaining placeholders are Matthew's philosophy
+paragraphs.
 
 ## Gotchas
+- **The CTA band is `.band-deep` in the markup but renders white.** Every
+  `.band-deep.cta-band` (all 38 pages) was flipped from deep green to white with ink text and
+  a black button; the leaf photograph is the live site's own and was already a pale grey
+  texture on white, so it needed no tinting. The class name is markup history, not a colour.
+  Everything inside it (headings, lede, the signup input and button) is overridden in
+  `css/site.css`. The footer is still the dark green band, which is why `.nl-status` carries
+  its state as a class (`.is-error`) rather than an inline colour from `js/site.js`.
 - **`img/biome-trust-logo.png` is a pure white PNG.** It was made for the report's dark bands. On
   the light header it is invisible, so `.brand img` knocks it back with `filter: brightness(0)`.
   If a dark-on-transparent logo ever arrives, drop the filter. The footer sits on `--green-dark`
