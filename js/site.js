@@ -153,3 +153,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const el = document.getElementById('foot-year');
   if (el) el.textContent = new Date().getFullYear();
 })();
+
+/* Overlay header. On a page that opts in with <body class="hero-top">, the
+   chrome sits transparent on the hero photo. Once the hero has scrolled past,
+   .solid puts the normal light header back so the links stay readable.
+   A sentinel at the end of the hero drives it, so there is no scroll handler. */
+(() => {
+  if (!document.body.classList.contains('hero-top')) return;
+  const head = document.querySelector('.site-head');
+  const hero = document.querySelector('.hero-image');
+  if (!head || !hero) return;
+
+  const headH = () => head.getBoundingClientRect().height;
+
+  if (!('IntersectionObserver' in window)) { head.classList.add('solid'); return; }
+
+  // Fires when the bottom of the hero reaches the bottom of the header.
+  const io = new IntersectionObserver(
+    ([e]) => head.classList.toggle('solid', !e.isIntersecting),
+    { rootMargin: `-${Math.round(headH())}px 0px 0px 0px`, threshold: 0 }
+  );
+  io.observe(hero);
+})();

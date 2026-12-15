@@ -14,6 +14,8 @@
 }
 
 :root {
+  /* header height: 62px logo + 23px padding top and bottom */
+  --head-h: 108px;
   --offwhite: #f4f5f4;   /* neutral off-white; the site has no beige */
   --white: #ffffff;
   --ink: #1f2120;
@@ -146,6 +148,7 @@ p { margin: 0 0 18px; }
 }
 
 @media (max-width: 760px) {
+  :root { --head-h: 87px; }
   .nav-toggle { display: block; }
   .site-nav {
     position: absolute; top: 100%; left: 0; right: 0;
@@ -909,3 +912,56 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 .nl-form .nl-btn:hover { background: var(--green-mid); }
 .nl-status { font-size: 14px; margin: 12px 0 0; }
 .nl-status:empty { margin: 0; }
+
+/* ---------- overlay header (body.hero-top) ----------
+   The hero runs to the top of the window and the chrome sits on it: no
+   background, white logo, white links. Once the hero scrolls past, the
+   header takes back its solid treatment so it stays readable over the
+   page — js/site.js adds .solid. Only pages that opt in are affected. */
+.hero-top .site-head {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  transition: background var(--beat) var(--ease), border-color var(--beat) var(--ease);
+}
+.hero-top .site-head .brand img { filter: brightness(0) invert(1); opacity: 1; }
+.hero-top .site-head .brand span { color: #fff; }
+.hero-top .site-nav > a,
+.hero-top .site-nav .nav-item > a { color: rgba(255, 255, 255, .88); }
+.hero-top .site-nav > a:hover,
+.hero-top .site-nav .nav-item > a:hover { color: #fff; }
+.hero-top .site-nav a[aria-current="page"] { color: #fff; border-bottom-color: rgba(255, 255, 255, .72); }
+.hero-top .nav-toggle { color: #fff; }
+/* The dropdown panel keeps its own light treatment, so its links stay ink. */
+.hero-top .site-nav .subnav a { color: var(--ink-soft); }
+.hero-top .site-nav .subnav a:hover { color: var(--green-dark); }
+
+/* The hero sits under the header rather than below it. */
+.hero-top .hero-image {
+  margin-top: calc(-1 * var(--head-h));
+  padding-top: calc(var(--head-h) + var(--gut));
+  min-height: clamp(460px, 78vh, 760px);
+}
+
+/* Scrolled past the hero: back to the normal header. */
+.hero-top .site-head.solid {
+  background: rgba(244, 245, 244, .92);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+}
+.hero-top .site-head.solid .brand img { filter: brightness(0); opacity: .86; }
+.hero-top .site-head.solid .brand span { color: var(--ink); }
+.hero-top .site-head.solid .site-nav > a,
+.hero-top .site-head.solid .site-nav .nav-item > a { color: var(--ink-soft); }
+.hero-top .site-head.solid .site-nav > a:hover,
+.hero-top .site-head.solid .site-nav .nav-item > a:hover { color: var(--green-mid); }
+.hero-top .site-head.solid .site-nav a[aria-current="page"] { color: var(--green-dark); border-bottom-color: var(--tan); }
+.hero-top .site-head.solid .nav-toggle { color: var(--ink); }
+
+@media (max-width: 760px) {
+  /* The open mobile menu needs its own solid panel over the photo. */
+  .hero-top .site-nav.open > a,
+  .hero-top .site-nav.open .nav-item > a { color: var(--ink-soft); }
+  .hero-top .site-nav.open a[aria-current="page"] { color: var(--green-dark); border-bottom-color: var(--tan); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-top .site-head { transition: none; } }
