@@ -23,10 +23,26 @@ Hand-written static HTML. No framework, no bundler, no build step. GitHub Pages 
 | `about.html` | ABOUT | Purpose · Philosophy · Collaborators · Partners · CTA |
 | `our-work.html` | INITIATIVES | Mangaroa · Ma Earth · Gifts, each with 4 cards |
 | `gifts.html` | GIFTS | 2 featured stories + 68-giftee filterable directory |
+| `newsletter.html` | — | Newsletter — signup + all 30 issues; each issue at `newsletter/<slug>.html` |
 | `connect.html` | CONNECT | Contact form + newsletter opt-in |
 | `mangaroa-farms.html` | Mangaroa Farms Brochure | Land cover, 9 offerings, year in figures |
 | `ma-earth.html` | Ma Earth Brochure | Funding gap, rounds timeline, Round 3, highlights |
 | `earth-fellows.html` | Earth Fellows Page | What it is + cohort grid |
+
+## Newsletter
+30 issues ported from the live Squarespace blog, newest first on `newsletter.html`,
+one page each under `newsletter/`. The live site builds them three different ways —
+the newest wraps clean markup in `.bt-nl`, the rest are native Squarespace blocks —
+so `scripts/` has no part in this; the port was a one-off conversion that emits the
+same `.bt-nl` markup for all of them. The `.bt-nl` CSS in `css/site.css` is the live
+site's own newsletter stylesheet with the colours swapped for this site's tokens.
+
+Images are local under `img/newsletter/<slug>/`, 1500px JPEG, ~49 MB for 237 files.
+Nothing points at the Squarespace or Klaviyo CDNs.
+
+To add an issue by hand: copy an existing page in `newsletter/`, keep the two CHROME
+marker pairs, write the body inside `<div class="bt-nl">`, add a card to the
+`.issues` grid in `newsletter.html`, then run `node scripts/chrome.mjs`.
 
 ## Shared chrome — the one rule that matters
 The header and footer are **not** hand-edited per page. They live in `scripts/chrome.mjs`
