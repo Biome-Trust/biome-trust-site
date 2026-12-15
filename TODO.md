@@ -23,4 +23,4 @@
 ## Nice to have
 15. Real photography for the three purpose cards on `about.html` — currently borrowed Mangaroa frames.
 16. A 404 page in the site's own design.
-17. Decide whether `index.html` stays a private contents page or is removed once the pages are linked from Squarespace.
+17. ~~Decide whether `index.html` stays a private contents page.~~ Done 2026-12-15 — the contents page was removed and `index.html` is now the home page.

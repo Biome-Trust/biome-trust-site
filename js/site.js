@@ -90,15 +90,20 @@ document.addEventListener('DOMContentLoaded', () => {
    subscriptions, never read them, so nothing secret ships here.
    List UXun9v, "Email List", single opt-in. */
 (() => {
-  const form = document.getElementById('nl-form');
-  if (!form) return;
-  const email = document.getElementById('nl-email');
-  const status = document.getElementById('nl-status');
-  const button = form.querySelector('button');
+  const forms = document.querySelectorAll('[data-klaviyo-signup]');
+  if (!forms.length) return;
   const COMPANY = 'UZXSkU';
   const LIST = 'UXun9v';
 
+  forms.forEach(form => {
+  const email = form.querySelector('.nl-email');
+  // The status line sits just after the form, so scope the lookup to the
+  // form's own parent rather than the document — a page can carry two.
+  const status = form.parentElement.querySelector('.nl-status');
+  const button = form.querySelector('button');
+
   const say = (msg, bad) => {
+    if (!status) return;
     status.textContent = msg;
     status.style.color = bad ? '#f0c9b4' : '#a9b8a7';
   };
@@ -139,5 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally {
       button.disabled = false;
     }
+  });
   });
 })();

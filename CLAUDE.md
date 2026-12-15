@@ -1,13 +1,16 @@
-# Biome Trust — website (non-home pages)
+# Biome Trust — website
 
 ## What this is
 The Biome Trust site, built from the Figma wireframe board
 [Biome Website Wireframe](https://www.figma.com/board/uOrIWlCiUKRR5TD4WaM3uE/Biome-Website-Wireframe).
 
-**The home page stays on Squarespace at biometrust.earth.** Everything else lives here and is
-served from GitHub Pages. The header's logo links back to the Squarespace home; nothing in this
-repo tries to be the home page. `index.html` is a private contents page for review only — it
-carries `noindex`.
+The whole site lives here and is served from GitHub Pages, **home page included**. `index.html`
+is the home page, ported from the live Squarespace homepage at biometrust.earth: the statement,
+the current newsletter feature, two signposts and the mailing-list band. The header logo and the
+nav's "Home" both point at it.
+
+The live Squarespace site is still the public one. This is the build; nothing here has replaced
+it yet, and every page carries `noindex` until the placeholder copy lands.
 
 ## Stack
 Hand-written static HTML. No framework, no bundler, no build step. GitHub Pages serves root, so
@@ -16,7 +19,7 @@ Hand-written static HTML. No framework, no bundler, no build step. GitHub Pages 
 ## Pages
 | File | Wireframe frame | State |
 |---|---|---|
-| `index.html` | — | Review contents page (`noindex`) |
+| `index.html` | — | Home — ported from the live Squarespace homepage |
 | `about.html` | ABOUT | Purpose · Philosophy · Collaborators · Partners · CTA |
 | `our-work.html` | INITIATIVES | Mangaroa · Ma Earth · Gifts, each with 4 cards |
 | `gifts.html` | GIFTS | 2 featured stories + 68-giftee filterable directory |

@@ -11,24 +11,49 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
+// [label, href, children?] — a third entry turns the item into a dropdown in
+// the header and a nested group in the footer.
 const NAV = [
+  ['Home', 'index.html'],
   ['About', 'about.html'],
-  ['Our Work', 'our-work.html'],
+  ['Our Work', 'our-work.html', [
+    ['Mangaroa Farms', 'mangaroa-farms.html'],
+    ['Ma Earth', 'ma-earth.html'],
+  ]],
   ['Gifts', 'gifts.html'],
   ['Connect', 'connect.html'],
 ];
 
+const chevron =
+  '<svg class="sub-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" ' +
+  'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ' +
+  'aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+
+const headNav = NAV.map(([label, href, kids]) => kids
+  ? `      <div class="nav-item has-sub">
+        <a href="${href}">${label}${chevron}</a>
+        <div class="subnav">
+${kids.map(([kl, kh]) => `          <a href="${kh}">${kl}</a>`).join('\n')}
+        </div>
+      </div>`
+  : `      <a href="${href}">${label}</a>`).join('\n');
+
+const footNav = NAV.map(([label, href, kids]) => kids
+  ? `        <a href="${href}">${label}</a>
+${kids.map(([kl, kh]) => `        <a class="foot-sub" href="${kh}">${kl}</a>`).join('\n')}`
+  : `        <a href="${href}">${label}</a>`).join('\n');
+
 const HEAD = `
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="https://biometrust.earth">
+    <a class="brand" href="index.html">
       <img src="img/biome-trust-logo.png" alt="Biome Trust">
     </a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="site-nav">
-${NAV.map(([label, href]) => `      <a href="${href}">${label}</a>`).join('\n')}
+${headNav}
     </nav>
   </div>
 </header>
@@ -41,19 +66,18 @@ const FOOT = `
       <img class="foot-logo" src="img/biome-trust-logo.png" alt="Biome Trust">
       <h4>Explore</h4>
       <nav class="foot-nav">
-        <a href="https://biometrust.earth">Home</a>
-${NAV.map(([label, href]) => `        <a href="${href}">${label}</a>`).join('\n')}
+${footNav}
         <a href="https://biome-trust.github.io/biome-impact-report-2026/" target="_blank" rel="noopener">Impact Report 2026</a>
       </nav>
     </div>
     <div>
       <h4>Stay close</h4>
       <p class="fine" style="color:#a9b8a7;margin-bottom:14px">Occasional stories and updates from Biome Trust and the projects we back.</p>
-      <form class="foot-form" id="nl-form" novalidate>
-        <input type="email" id="nl-email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+      <form class="foot-form" data-klaviyo-signup novalidate>
+        <input class="nl-email" type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
         <button class="btn btn-tan" type="submit">Sign up</button>
       </form>
-      <p class="note nl-status" id="nl-status" role="status" aria-live="polite" style="color:#a9b8a7"></p>
+      <p class="note nl-status" role="status" aria-live="polite" style="color:#a9b8a7"></p>
       <div class="foot-social">
         <a href="https://www.instagram.com/biometrust.earth/" target="_blank" rel="noopener" aria-label="Instagram">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
