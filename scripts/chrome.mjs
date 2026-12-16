@@ -11,21 +11,53 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-// [label, href, children?] — a third entry turns the item into a dropdown in
-// the header and a nested group in the footer.
+// The header follows the shape of the client's own build: a short centred nav
+// with two dropdowns, and Connect as a filled button on the right. Labels and
+// grouping are his; the hrefs are this site's real pages.
 const NAV = [
-  ['Home', 'index.html'],
   ['About', 'about.html'],
-  ['Our Work', 'our-work.html', [
+  ['Giving', 'gifts.html', [
+    ["Gifts we've made", 'gifts.html'],
+    ['Our approach', 'our-work.html'],
+  ]],
+  ['Initiatives', 'our-work.html', [
     ['Mangaroa Farms', 'mangaroa-farms.html'],
+    ['Earth Fellows', 'earth-fellows.html'],
     ['Ma Earth', 'ma-earth.html'],
   ]],
-  ['Gifts', 'gifts.html'],
   ['Newsletter', 'newsletter.html'],
-  ['Connect', 'connect.html'],
 ];
 
-// Directories below the root that also hold pages carrying the chrome markers.
+// The right-hand button. His says "Sign in"; this site has nowhere to sign in,
+// so it carries the same weight for the action this site does have.
+const CTA = ['Connect', 'connect.html'];
+
+// The three sister sites, as his footer lists them.
+const SISTER = [
+  ['mangaroa.org', 'https://mangaroa.org'],
+  ['earthschool.nz', 'https://earthschool.nz'],
+  ['maearth.com', 'https://maearth.com'],
+];
+
+// Footer columns, his grouping.
+const FOOT_COLS = [
+  ['Biome', [
+    ['About', 'about.html'],
+    ['Newsletter', 'newsletter.html'],
+    ['Impact report', 'https://biome-trust.github.io/biome-impact-report-2026/'],
+    ['Contact', 'connect.html'],
+  ]],
+  ['Giving', [
+    ["Gifts we've made", 'gifts.html'],
+    ['Our approach', 'our-work.html'],
+  ]],
+  ['Initiatives', [
+    ['Mangaroa Farms', 'mangaroa-farms.html'],
+    ['Earth Fellows', 'earth-fellows.html'],
+    ['Ma Earth', 'ma-earth.html'],
+  ]],
+];
+
 const SUBDIRS = ['newsletter'];
 
 const chevron =
@@ -42,23 +74,20 @@ ${kids.map(([kl, kh]) => `          <a href="${kh}">${kl}</a>`).join('\n')}
       </div>`
   : `      <a href="${href}">${label}</a>`).join('\n');
 
-const footNav = NAV.map(([label, href, kids]) => kids
-  ? `        <a href="${href}">${label}</a>
-${kids.map(([kl, kh]) => `        <a class="foot-sub" href="${kh}">${kl}</a>`).join('\n')}`
-  : `        <a href="${href}">${label}</a>`).join('\n');
-
 const HEAD = `
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="index.html">
       <img src="img/biome-trust-logo.png" alt="Biome Trust">
     </a>
+    <nav class="site-nav">
+${headNav}
+      <a class="nav-cta" href="${CTA[1]}">${CTA[0]}</a>
+    </nav>
+    <a class="head-cta" href="${CTA[1]}">${CTA[0]}</a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <nav class="site-nav">
-${headNav}
-    </nav>
   </div>
 </header>
 `.trim();
@@ -66,6 +95,10 @@ ${headNav}
 const FOOT = `
 <footer class="site-foot">
   <div class="wrap">
+    <nav class="foot-sister" aria-label="Biome ecosystem">
+${SISTER.map(([l, h]) => `      <a href="${h}" target="_blank" rel="noopener">${l}</a>`).join('\n')}
+    </nav>
+
     <div class="foot-top">
       <div class="foot-brand">
         <img class="foot-logo" src="img/biome-trust-logo.png" alt="Biome Trust">
@@ -96,23 +129,19 @@ const FOOT = `
         </div>
       </div>
       <nav class="foot-cols">
-        <div class="foot-col">
-          <h3>Explore</h3>
-${NAV.map(([label, href]) => `          <a href="${href}">${label}</a>`).join('\n')}
-        </div>
-        <div class="foot-col">
-          <h3>Our Initiatives</h3>
-          <a href="mangaroa-farms.html">Mangaroa Farms</a>
-          <a href="ma-earth.html">Ma Earth</a>
-          <a href="earth-fellows.html">Earth Fellows</a>
-          <a href="https://biome-trust.github.io/biome-impact-report-2026/" target="_blank" rel="noopener">Impact Report 2026</a>
-        </div>
+${FOOT_COLS.map(([h, items]) => `        <div class="foot-col">
+          <h3>${h}</h3>
+${items.map(([l, href]) => href.startsWith('http')
+    ? `          <a href="${href}" target="_blank" rel="noopener">${l}</a>`
+    : `          <a href="${href}">${l}</a>`).join('\n')}
+        </div>`).join('\n')}
       </nav>
     </div>
+
     <div class="foot-bottom">
       <div class="foot-left">
-        <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust. All rights reserved.</p>
-        <p class="foot-addr">Biome Trust &middot; 52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
+        <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust Aotearoa</p>
+        <p class="foot-addr">52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
       </div>
       <p class="foot-meta">Rewilding resources for planetary health and regeneration.</p>
     </div>

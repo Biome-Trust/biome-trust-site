@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="hero-top">
+<body>
 
 <!--CHROME:HEAD-->
 <header class="site-head">
@@ -21,238 +21,201 @@
     <a class="brand" href="index.html">
       <img src="img/biome-trust-logo.png" alt="Biome Trust">
     </a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
     <nav class="site-nav">
-      <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <div class="nav-item has-sub">
-        <a href="our-work.html">Our Work<svg class="sub-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+        <a href="gifts.html">Giving<svg class="sub-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+        <div class="subnav">
+          <a href="gifts.html">Gifts we've made</a>
+          <a href="our-work.html">Our approach</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="our-work.html">Initiatives<svg class="sub-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
         <div class="subnav">
           <a href="mangaroa-farms.html">Mangaroa Farms</a>
+          <a href="earth-fellows.html">Earth Fellows</a>
           <a href="ma-earth.html">Ma Earth</a>
         </div>
       </div>
-      <a href="gifts.html">Gifts</a>
       <a href="newsletter.html">Newsletter</a>
-      <a href="connect.html">Connect</a>
+      <a class="nav-cta" href="connect.html">Connect</a>
     </nav>
+    <a class="head-cta" href="connect.html">Connect</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 <!--/CHROME:HEAD-->
 
-<section class="hero-image" id="top">
-  <div class="bg" style="background-image:url('img/hero-mangaroa-river.jpg')"></div>
+<!-- HERO — his opening line and lede, verbatim. -->
+<section class="band band-paper page-open" id="top">
   <div class="wrap">
-    <p class="eyebrow">About Biome Trust</p>
-    <h1>Rewilding resources.</h1>
-    <p class="lede">A New Zealand charitable trust committing its endowment to planetary health and regeneration, and to the people already doing that work.</p>
+    <h1 class="page-h1">Biome Trust is a charitable trust based in Aotearoa New Zealand.</h1>
+    <p class="page-lede">We are a philanthropic foundation for healthy land and thriving communities. We give to the people closest to the land, learn by doing at <a href="mangaroa-farms.html">Mangaroa Farms</a>, and help match gifts on <a href="ma-earth.html">Ma Earth</a> so anyone can back nature stewards worldwide.</p>
   </div>
 </section>
 
-<!-- ============ PURPOSE: three pillars ============ -->
-<section class="band band-paper reveal" id="purpose">
+<!-- WHAT WE FUND — his three, his wording, his images. -->
+<section class="band band-soft reveal" id="purpose">
   <div class="wrap">
-    <h2>Our purpose</h2>
-    <p class="lede measure">Biome Trust gives across three charitable purposes. They are not separate programmes so much as three views of the same thing: the health of a place and the health of the people in it move together.</p>
-
-    <div class="purposes">
-      <div class="purpose">
-        <img src="img/purpose-environment.jpg" alt="Te Tauihu Environment Trust" loading="lazy">
-        <h4>Environment</h4>
-        <p>Healthy land and waterways, biodiversity, regenerative food systems and thriving communities.</p>
+    <h2 class="section-h">What we fund</h2>
+    <a class="section-link" href="our-work.html">Our approach to giving</a>
+    <div class="fundgrid">
+      <div class="fund">
+        <img src="img/purpose-environment.jpg" alt="" loading="lazy">
+        <div>
+          <h3>Environment</h3>
+          <p>Healthy land and waterways, biodiversity and regenerative food systems.</p>
+        </div>
       </div>
-      <div class="purpose edu">
-        <img src="img/purpose-education.jpg" alt="The Gift Trust" loading="lazy">
-        <h4>Education</h4>
-        <p>Knowledge and practical skills through research, new ideas, hands-on learning and different ways of seeing the world.</p>
+      <div class="fund">
+        <img src="img/purpose-education.jpg" alt="" loading="lazy">
+        <div>
+          <h3>Education</h3>
+          <p>Research, new ideas, hands-on learning and different ways of seeing the world.</p>
+        </div>
       </div>
-      <div class="purpose health">
-        <img src="img/purpose-health.jpg" alt="Kawakawa" loading="lazy">
-        <h4>Health</h4>
-        <p>Healthier communities through stronger connections between people, food, nature and culture, and places that help people thrive.</p>
+      <div class="fund">
+        <img src="img/purpose-health.jpg" alt="" loading="lazy">
+        <div>
+          <h3>Health</h3>
+          <p>Stronger connections between people, food, nature and culture.</p>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PHILOSOPHY ============ -->
-<section class="band band-soft reveal" id="philosophy">
-  <div class="wrap">
-    <p class="eyebrow">How we think about it</p>
-    <h2>Philosophy</h2>
-
-    <div class="two-col">
-      <div>
-        <img src="img/mang-hui.jpg" alt="" style="border-radius:4px;aspect-ratio:4/3;object-fit:cover;width:100%" loading="lazy">
-      </div>
-      <div class="measure">
-        <p class="lede"><span class="tk">Placeholder</span>. Two opening paragraphs from Matthew sit here, in his own voice: why the trust was set up this way, and what it is ultimately for.</p>
-        <p><span class="tk">Placeholder</span>. The second paragraph carries the personal thread. The wireframe calls for roughly this length, so the section balances the image beside it.</p>
-        <p class="note">Needs Matthew's two paragraphs. Nothing here is drafted on his behalf.</p>
-      </div>
-    </div>
-
-    <hr class="rule">
-
-    <h3 class="sub-h">Three ways we create impact</h3>
-    <div class="steps">
-      <div class="step"><div class="no">01</div><div class="t">Give</div><p>to partners doing great work.</p></div>
-      <div class="step"><div class="no">02</div><div class="t">Develop</div><p>initiatives we help create and lead.</p></div>
-      <div class="step"><div class="no">03</div><div class="t">Invest</div><p>our endowment to advance our mission.</p></div>
-    </div>
-
-    <h3 class="sub-h" style="margin-top:52px">Five principles that guide our giving</h3>
-    <div class="pacc">
-      <details class="pitem">
-        <summary>
-          <span class="no">01</span>
-          <span class="pt">Back capable leadership</span>
-          <svg class="pchev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-        </summary>
-        <p>We back capable leaders and give them room to lead.</p>
-      </details>
-      <details class="pitem">
-        <summary>
-          <span class="no">02</span>
-          <span class="pt">Trust people close to the work</span>
-          <svg class="pchev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-        </summary>
-        <p>We favour long-term relationships built on trust.</p>
-      </details>
-      <details class="pitem">
-        <summary>
-          <span class="no">03</span>
-          <span class="pt">Be willing to take risks</span>
-          <svg class="pchev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-        </summary>
-        <p>We back promising ideas early, including those that do not fit neatly into conventional categories.</p>
-      </details>
-      <details class="pitem">
-        <summary>
-          <span class="no">04</span>
-          <span class="pt">Keep learning together</span>
-          <svg class="pchev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-        </summary>
-        <p>We improve how we give by listening, learning and adapting alongside the people we support.</p>
-      </details>
-      <details class="pitem">
-        <summary>
-          <span class="no">05</span>
-          <span class="pt">Value place and depth of impact</span>
-          <svg class="pchev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-        </summary>
-        <p>We often support work grounded in a particular place, prioritising lasting change as much as broad reach.</p>
-      </details>
-    </div>
-    <p class="note">These five are the Impact Report 2026's, word for word. They replace a different set of four that was on this page (Trust people close to the work · Build relationships beyond the grant · Stay curious · Value depth as well as scale). Only one of which overlapped. The report is the most recently client-reviewed source, and the same reasoning is used for the purpose naming above. The old four are kept in <code>wiki/CONFLICTS.md</code> if anyone wants them back.</p>
-    </div>
-
-    <div class="summary-band">
-      <p class="kicker">In summary</p>
-      <p>We believe good funding starts with trusting people close to the work. We aim to give capable leaders room to lead, build strong relationships and keep learning alongside them.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ COLLABORATORS ============ -->
+<!-- THE PEOPLE — his list of fourteen, with the roles his page carries. -->
 <section class="band band-paper reveal" id="collaborators">
   <div class="wrap">
-    <p class="eyebrow">The people</p>
-    <h2>Collaborators</h2>
-    <p class="lede measure">Trustees, team, advisers and the wider group of people whose skill and care the work depends on.</p>
-
+    <h2 class="section-h">The people behind Biome</h2>
     <div class="people">
       <div class="person">
-        <img src="img/people/matthew-monahan.jpg" alt="Matthew Monahan" loading="lazy">
-        <h4>Matthew Monahan</h4>
-      </div>
-      <div class="person">
-        <img src="img/people/brian-monahan.jpg" alt="Brian Monahan" loading="lazy">
-        <h4>Brian Monahan</h4>
-      </div>
-      <div class="person">
-        <img src="img/people/catlin-powers.jpg" alt="Catlin Powers" loading="lazy">
-        <h4>Catlin Powers</h4>
-      </div>
-      <div class="person">
-        <img src="img/people/jan-hania.jpg" alt="Jan Hania" loading="lazy">
-        <h4>Jan Hania</h4>
+        <img src="img/people/andre-bate.jpg" alt="Andre Bate" loading="lazy">
+        <h4>Andre Bate</h4>
+        <p class="role">Finance &amp; Operations</p>
       </div>
       <div class="person">
         <img src="img/people/bill-kermode.jpg" alt="Bill Kermode" loading="lazy">
         <h4>Bill Kermode</h4>
+        <p class="role">Trustee</p>
       </div>
       <div class="person">
-        <img src="img/people/andre-bate.jpg" alt="Andre Bate" loading="lazy">
-        <h4>Andre Bate</h4>
+        <img src="img/people/brian-monahan.jpg" alt="Brian Monahan" loading="lazy">
+        <h4>Brian Monahan</h4>
+        <p class="role">Trustee</p>
       </div>
       <div class="person">
-        <img src="img/people/tai-kenning.jpg" alt="Tai Kenning" loading="lazy">
-        <h4>Tai Kenning</h4>
-      </div>
-      <div class="person">
-        <img src="img/people/cheryl-spain.jpg" alt="Cheryl Spain" loading="lazy">
-        <h4>Cheryl Spain</h4>
+        <img src="img/people/catlin-powers.jpg" alt="Catlin Powers" loading="lazy">
+        <h4>Catlin Powers</h4>
+        <p class="role">Trustee</p>
       </div>
       <div class="person">
         <img src="img/people/chris-upton.jpg" alt="Chris Upton" loading="lazy">
         <h4>Chris Upton</h4>
-      </div>
-      <div class="person">
-        <img src="img/people/jules-matthews.jpg" alt="Jules Matthews" loading="lazy">
-        <h4>Jules Matthews</h4>
+        <p class="role">Mangaroa Farms</p>
       </div>
       <div class="person">
         <img src="img/people/craig-riddle.jpg" alt="Craig Riddle" loading="lazy">
         <h4>Craig Riddle</h4>
-      </div>
-      <div class="person">
-        <img src="img/people/natalie-keenan.jpg" alt="Natalie Keenan" loading="lazy">
-        <h4>Natalie Keenan</h4>
-      </div>
-      <div class="person">
-        <img src="img/people/graedon-parker.webp" alt="Graedon Parker" loading="lazy">
-        <h4>Graedon Parker</h4>
+        <p class="role">Advisor</p>
       </div>
       <div class="person">
         <img src="img/people/denise-monahan.jpg" alt="Denise Monahan" loading="lazy">
         <h4>Denise Monahan</h4>
+        <p class="role">Advisor</p>
+      </div>
+      <div class="person">
+        <img src="img/people/graedon-parker.webp" alt="Graedon Parker" loading="lazy">
+        <h4>Graedon Parker</h4>
+        <p class="role">Creative</p>
+      </div>
+      <div class="person">
+        <img src="img/people/jan-hania.jpg" alt="Jan Hania" loading="lazy">
+        <h4>Jan Hania</h4>
+        <p class="role">Advisor</p>
+      </div>
+      <div class="person">
+        <img src="img/people/kathleen-kirton.jpg" alt="Kathleen Kirton" loading="lazy">
+        <h4>Kathleen Kirton</h4>
+        <p class="role">Finance</p>
+      </div>
+      <div class="person">
+        <img src="img/people/matthew-monahan.jpg" alt="Matthew Monahan" loading="lazy">
+        <h4>Matthew Monahan</h4>
+        <p class="role">Trustee</p>
+      </div>
+      <div class="person">
+        <img src="img/people/natalie-keenan.jpg" alt="Natalie Keenan" loading="lazy">
+        <h4>Natalie Keenan</h4>
+        <p class="role">Finance</p>
+      </div>
+      <div class="person">
+        <img src="img/people/tai-kenning.jpg" alt="Tai Kenning" loading="lazy">
+        <h4>Tai Kenning</h4>
+        <p class="role">Creative</p>
+      </div>
+      <div class="person">
+        <img src="img/people/yael-marantz.jpg" alt="Yael Marantz" loading="lazy">
+        <h4>Yael Marantz</h4>
+        <p class="role">Advisor</p>
       </div>
     </div>
-    <p class="note">Portraits and names are the live site's own, in its order. <strong>Roles are the one gap.</strong> The live page carries no captions at all (its caption fields still hold Squarespace's template placeholders), so no role is guessed here. Needs 14 roles, and a mark for who is a trustee.</p>
+    <p class="note">Names and roles are the client's own build, where the two portraits this site was missing (Kathleen Kirton, Yael Marantz) also came from. Cheryl Spain and Jules Matthews appear on the live Squarespace site but not on his list, so they are not shown here. Confirm which list is current.</p>
   </div>
 </section>
 
-<!-- ============ PARTNERS ============ -->
-<section class="band band-soft reveal centred" id="partners">
+<!-- AFFILIATIONS -->
+<section class="band band-soft reveal" id="affiliations">
   <div class="wrap">
-    <h2>Our partners</h2>
-    <p class="lede measure">Organisations we fund with, learn with and build infrastructure with. Distinct from the organisations we gift to, which are on the <a href="gifts.html" class="site-link">Gifts page</a>.</p>
-
-    <div class="logos">
-      <a class="logo-slot" href="https://svcf.org" target="_blank" rel="noopener"><img src="img/logo-svcf.png" alt="Silicon Valley Community Foundation"></a>
-      <a class="logo-slot" href="https://daffy.org" target="_blank" rel="noopener"><img src="img/logo-daffy.png" alt="Daffy"></a>
-      <a class="logo-slot" href="https://impactassets.org" target="_blank" rel="noopener"><img src="img/logo-impactassets.png" alt="ImpactAssets"></a>
-      <a class="logo-slot" href="https://trustbridgeglobal.com" target="_blank" rel="noopener"><img src="img/logo-trustbridge.png" alt="TrustBridge global"></a>
-      <a class="logo-slot" href="https://thegifttrust.org.nz" target="_blank" rel="noopener"><img src="img/logo-the-gift-trust.png" alt="The Gift Trust"></a>
+    <h2 class="section-h">Affiliations</h2>
+    <div class="affils">
+      <a class="affil" href="https://thegifttrust.org.nz" target="_blank" rel="noopener">The Gift Trust</a>
+      <a class="affil" href="https://svcf.org" target="_blank" rel="noopener">Silicon Valley Community Foundation</a>
+      <span class="affil">Centre for Strategic Philanthropy</span>
+      <span class="affil">Environmental Grantmakers Association</span>
+      <span class="affil">Philanthropy New Zealand</span>
     </div>
-  </section>
+  </div>
+</section>
 
-<!-- ============ CTA ============ -->
-<section class="band band-deep cta-band reveal" id="connect-cta">
+<!-- THE PROSE BLOCKS — his wording, with links pointed at this site's pages. -->
+<section class="band band-paper reveal" id="governance">
   <div class="wrap">
-    <p class="eyebrow">Get in touch</p>
-    <h2>Connect with us</h2>
-    <p class="lede">If your kaupapa sits close to ours, or you simply want to talk, we would like to hear from you.</p>
-    <a class="btn btn-tan" href="connect.html">Contact Biome Trust</a>
+    <div class="prosegrid">
+      <article class="prose-item">
+        <h3>Te Tiriti o Waitangi</h3>
+        <p>Biome Trust Aotearoa is committed to Te Tiriti o Waitangi as the foundation for learning, equity and partnership between tangata whenua (the first peoples of Aotearoa) and tangata Tiriti (all others who have come here).</p>
+      </article>
+      <article class="prose-item">
+        <h3>How gifts are made</h3>
+        <p>Gifts in New Zealand are administered by Biome Trust Aotearoa and <a href="https://thegifttrust.org.nz" target="_blank" rel="noopener">The Gift Trust</a>. Global grants are administered by Biome Global Foundation with <a href="https://svcf.org" target="_blank" rel="noopener">Silicon Valley Community Foundation</a>, donor-advised fund partners, and <a href="ma-earth.html">Ma Earth Foundation</a>.</p>
+      </article>
+      <article class="prose-item">
+        <h3>Transparency</h3>
+        <p>We believe transparency builds trust in philanthropy. We show the <a href="gifts.html">grants we make</a> and their impact. Our first <a href="https://biome-trust.github.io/biome-impact-report-2026/" target="_blank" rel="noopener">impact report</a> covers the year ended 31 March 2026.</p>
+      </article>
+      <article class="prose-item">
+        <h3>Our history</h3>
+        <p>The Monahan family created Biome Trust with proceeds from the sale of Inflection. Before Biome Trust, our philanthropy ran through the Namaste fund.</p>
+      </article>
+    </div>
+    <p class="note">His page links Inflection and the Namaste fund, and carries two further blocks, &ldquo;Our brand&rdquo; and &ldquo;Open technology&rdquo;. Both point at pages that exist only on his build, so they are left off here rather than linked to nothing.</p>
   </div>
 </section>
 
 <!--CHROME:FOOT-->
 <footer class="site-foot">
   <div class="wrap">
+    <nav class="foot-sister" aria-label="Biome ecosystem">
+      <a href="https://mangaroa.org" target="_blank" rel="noopener">mangaroa.org</a>
+      <a href="https://earthschool.nz" target="_blank" rel="noopener">earthschool.nz</a>
+      <a href="https://maearth.com" target="_blank" rel="noopener">maearth.com</a>
+    </nav>
+
     <div class="foot-top">
       <div class="foot-brand">
         <img class="foot-logo" src="img/biome-trust-logo.png" alt="Biome Trust">
@@ -284,27 +247,30 @@
       </div>
       <nav class="foot-cols">
         <div class="foot-col">
-          <h3>Explore</h3>
-          <a href="index.html">Home</a>
+          <h3>Biome</h3>
           <a href="about.html">About</a>
-          <a href="our-work.html">Our Work</a>
-          <a href="gifts.html">Gifts</a>
           <a href="newsletter.html">Newsletter</a>
-          <a href="connect.html">Connect</a>
+          <a href="https://biome-trust.github.io/biome-impact-report-2026/" target="_blank" rel="noopener">Impact report</a>
+          <a href="connect.html">Contact</a>
         </div>
         <div class="foot-col">
-          <h3>Our Initiatives</h3>
+          <h3>Giving</h3>
+          <a href="gifts.html">Gifts we've made</a>
+          <a href="our-work.html">Our approach</a>
+        </div>
+        <div class="foot-col">
+          <h3>Initiatives</h3>
           <a href="mangaroa-farms.html">Mangaroa Farms</a>
-          <a href="ma-earth.html">Ma Earth</a>
           <a href="earth-fellows.html">Earth Fellows</a>
-          <a href="https://biome-trust.github.io/biome-impact-report-2026/" target="_blank" rel="noopener">Impact Report 2026</a>
+          <a href="ma-earth.html">Ma Earth</a>
         </div>
       </nav>
     </div>
+
     <div class="foot-bottom">
       <div class="foot-left">
-        <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust. All rights reserved.</p>
-        <p class="foot-addr">Biome Trust &middot; 52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
+        <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust Aotearoa</p>
+        <p class="foot-addr">52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
       </div>
       <p class="foot-meta">Rewilding resources for planetary health and regeneration.</p>
     </div>

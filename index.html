@@ -21,72 +21,133 @@
     <a class="brand" href="index.html">
       <img src="img/biome-trust-logo.png" alt="Biome Trust">
     </a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
     <nav class="site-nav">
-      <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <div class="nav-item has-sub">
-        <a href="our-work.html">Our Work<svg class="sub-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+        <a href="gifts.html">Giving<svg class="sub-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+        <div class="subnav">
+          <a href="gifts.html">Gifts we've made</a>
+          <a href="our-work.html">Our approach</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="our-work.html">Initiatives<svg class="sub-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
         <div class="subnav">
           <a href="mangaroa-farms.html">Mangaroa Farms</a>
+          <a href="earth-fellows.html">Earth Fellows</a>
           <a href="ma-earth.html">Ma Earth</a>
         </div>
       </div>
-      <a href="gifts.html">Gifts</a>
       <a href="newsletter.html">Newsletter</a>
-      <a href="connect.html">Connect</a>
+      <a class="nav-cta" href="connect.html">Connect</a>
     </nav>
+    <a class="head-cta" href="connect.html">Connect</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 <!--/CHROME:HEAD-->
 
-<section class="home-hero" id="top">
+<!-- HERO
+     His homepage opens with an eyebrow, a two-line serif title, a short lede,
+     the signup, and the three latest issues in a column on the right. The one
+     departure G asked for: a full-bleed photograph behind the whole thing
+     instead of his flat paper ground, so the type sits over the land. -->
+<section class="home-hero hero-shot" id="top">
+  <div class="hero-shot-media" aria-hidden="true">
+    <img src="img/mangaroa-aerial.jpg" alt="" fetchpriority="high">
+  </div>
+  <div class="wrap home-hero-grid">
+    <div class="home-hero-main">
+      <p class="eyebrow">Biome Trust Aotearoa</p>
+      <h1>Rewilding<br>Resources</h1>
+      <p class="home-lede">A philanthropic foundation for healthy land and thriving communities.<br>We learn by doing at Mangaroa Farms in Aotearoa.</p>
+
+      <form class="nl-form hero-form" data-klaviyo-signup novalidate>
+        <input class="nl-email" type="email" name="email" placeholder="Your email" aria-label="Your email address" autocomplete="email" required>
+        <button class="nl-btn" type="submit">Get the newsletter</button>
+      </form>
+      <p class="nl-status" role="status" aria-live="polite"></p>
+      <p class="hero-form-note">Stories from the whenua, once a month.</p>
+
+      <div class="hero-follow">
+        <span>Follow</span>
+        <a href="https://www.instagram.com/biometrust.earth/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.linkedin.com/company/biometrust/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6M7.5 7.6v.1M11.5 16.5v-3.2a2 2 0 0 1 4 0v3.2"/></svg></a>
+        <a href="https://www.facebook.com/biometrust.earth" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15.2 8.4h-1.4a1.8 1.8 0 0 0-1.8 1.8v1.6h3l-.45 3h-2.55V21"/></svg></a>
+        <a href="https://bsky.app/profile/biometrust.earth" target="_blank" rel="noopener" aria-label="Bluesky"><svg width="20" height="20" viewBox="0 0 568 501" fill="currentColor" aria-hidden="true"><path d="M123.121 33.664C188.241 82.553 258.281 181.681 284 234.873c25.719-53.192 95.759-152.32 160.879-201.209C491.866-1.612 568-28.906 568 57.946c0 17.345-9.945 145.713-15.778 166.555-20.275 72.453-94.155 90.933-159.875 79.748 114.875 19.551 144.097 84.311 80.986 149.071-119.86 122.992-172.272-30.859-185.702-70.281-2.462-7.227-3.614-10.608-3.631-7.733-.017-2.875-1.169.506-3.631 7.733-13.43 39.422-65.842 193.273-185.702 70.281-63.111-64.76-33.889-129.52 80.986-149.071-65.72 11.185-139.6-7.295-159.875-79.748C9.945 203.659 0 75.291 0 57.946 0-28.906 76.134-1.612 123.121 33.664Z"/></svg></a>
+        <a href="https://www.x.com/biometrust" target="_blank" rel="noopener" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+      </div>
+    </div>
+
+    <aside class="home-issues">
+      <h2 class="issues-h">Latest issues</h2>
+      <a class="issue-row" href="newsletter/seeding-hope.html">
+        <p class="issue-when"><time datetime="2026-11-30">November 2026</time></p>
+        <h3>Seeding Hope</h3>
+      </a>
+      <a class="issue-row" href="newsletter/rewilding-resources-impact-report-2026.html">
+        <p class="issue-when"><time datetime="2026-10-31">October 2026</time></p>
+        <h3>Rewilding Resources</h3>
+      </a>
+      <a class="issue-row" href="newsletter/farming-in-service-to-life.html">
+        <p class="issue-when"><time datetime="2026-09-30">September 2026</time></p>
+        <h3>Farming in Service to Life</h3>
+      </a>
+      <a class="issues-all" href="newsletter.html">All issues</a>
+    </aside>
+  </div>
+</section>
+
+<!-- WHAT WE DO — his four, pointed at this site's pages. -->
+<section class="band band-soft reveal" id="what-we-do">
   <div class="wrap">
-    <h1>Biome Trust is rewilding resources by committing its endowment to planetary health and regeneration.</h1>
-  </div>
-</section>
-
-<section class="hfeature reveal">
-  <div class="hfeature-inner">
-    <img src="img/home-seeding-hope.jpg" alt="Hands holding freshly harvested corn kernels" loading="eager">
-    <div class="hfeature-body">
-      <p class="hfeature-eyebrow">November Newsletter</p>
-      <p class="hfeature-title">Seeding Hope</p>
-      <p class="hfeature-sub">How a Hua Parakore wh&#257;nau food farm in Kaitoke is growing a movement for seed, soil and food sovereignty.</p>
-      <a class="btn" href="https://biometrust.earth/blog/seeding-hope" target="_blank" rel="noopener">Read More</a>
+    <h2 class="section-h">What we do</h2>
+    <div class="dogrid">
+      <a class="docard" href="gifts.html">
+        <h3>Grantmaking</h3>
+        <p>One-time and multi-year gifts to the people closest to the land.</p>
+      </a>
+      <a class="docard" href="mangaroa-farms.html">
+        <h3>Mangaroa Farms</h3>
+        <p>1,222 hectares in Upper Hutt where we learn by doing. Wholly owned by Biome Trust.</p>
+      </a>
+      <a class="docard" href="earth-fellows.html">
+        <h3>Earth Fellows</h3>
+        <p>A learning community hosted at Mangaroa Farms.</p>
+      </a>
+      <a class="docard" href="ma-earth.html">
+        <h3>Ma Earth</h3>
+        <p>An independent Swiss foundation. We help match gifts in its funding rounds.</p>
+      </a>
+    </div>
+    <div class="dolinks">
+      <a href="gifts.html">Gifts we&rsquo;ve made</a>
+      <a href="our-work.html">Our approach</a>
+      <a href="https://biome-trust.github.io/biome-impact-report-2026/" target="_blank" rel="noopener">FY26 impact report</a>
     </div>
   </div>
 </section>
 
-<section class="band band-paper band-tight reveal">
-  <div class="wrap statements">
-    <div class="statement">
-      <h2>We are a philanthropic foundation in service to ecological health.</h2>
-      <a class="site-link" href="about.html">About Us</a>
-    </div>
-    <div class="statement">
-      <h2>We support symbiotic relationships between people and place.</h2>
-      <a class="site-link" href="our-work.html">Our Work</a>
-    </div>
-  </div>
-</section>
-
-<section class="band band-deep cta-band cta-inline reveal">
-  <div class="wrap">
-    <h2>Join our mailing list to stay connected.</h2>
-    <form class="nl-form" data-klaviyo-signup novalidate>
-      <input class="nl-email" type="email" name="email" placeholder="Enter your email" aria-label="Your email" autocomplete="email" required>
-      <button class="nl-btn" type="submit">Subscribe</button>
-    </form>
-    <p class="nl-status" role="status" aria-live="polite"></p>
-  </div>
+<!-- VIDEO BANNER — his, full bleed, 21:8 on desktop and 4:3 on a phone. -->
+<section class="vband reveal" aria-label="Mangaroa Farms from the air">
+  <video class="vband-media" autoplay muted loop playsinline preload="none"
+         poster="video/home-hero-poster.jpg">
+    <source src="video/home-hero-1280.mp4" type="video/mp4" media="(max-width: 860px)">
+    <source src="video/home-hero-1920.mp4" type="video/mp4">
+  </video>
 </section>
 
 <!--CHROME:FOOT-->
 <footer class="site-foot">
   <div class="wrap">
+    <nav class="foot-sister" aria-label="Biome ecosystem">
+      <a href="https://mangaroa.org" target="_blank" rel="noopener">mangaroa.org</a>
+      <a href="https://earthschool.nz" target="_blank" rel="noopener">earthschool.nz</a>
+      <a href="https://maearth.com" target="_blank" rel="noopener">maearth.com</a>
+    </nav>
+
     <div class="foot-top">
       <div class="foot-brand">
         <img class="foot-logo" src="img/biome-trust-logo.png" alt="Biome Trust">
@@ -118,27 +179,30 @@
       </div>
       <nav class="foot-cols">
         <div class="foot-col">
-          <h3>Explore</h3>
-          <a href="index.html">Home</a>
+          <h3>Biome</h3>
           <a href="about.html">About</a>
-          <a href="our-work.html">Our Work</a>
-          <a href="gifts.html">Gifts</a>
           <a href="newsletter.html">Newsletter</a>
-          <a href="connect.html">Connect</a>
+          <a href="https://biome-trust.github.io/biome-impact-report-2026/" target="_blank" rel="noopener">Impact report</a>
+          <a href="connect.html">Contact</a>
         </div>
         <div class="foot-col">
-          <h3>Our Initiatives</h3>
+          <h3>Giving</h3>
+          <a href="gifts.html">Gifts we've made</a>
+          <a href="our-work.html">Our approach</a>
+        </div>
+        <div class="foot-col">
+          <h3>Initiatives</h3>
           <a href="mangaroa-farms.html">Mangaroa Farms</a>
-          <a href="ma-earth.html">Ma Earth</a>
           <a href="earth-fellows.html">Earth Fellows</a>
-          <a href="https://biome-trust.github.io/biome-impact-report-2026/" target="_blank" rel="noopener">Impact Report 2026</a>
+          <a href="ma-earth.html">Ma Earth</a>
         </div>
       </nav>
     </div>
+
     <div class="foot-bottom">
       <div class="foot-left">
-        <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust. All rights reserved.</p>
-        <p class="foot-addr">Biome Trust &middot; 52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
+        <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust Aotearoa</p>
+        <p class="foot-addr">52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
       </div>
       <p class="foot-meta">Rewilding resources for planetary health and regeneration.</p>
     </div>

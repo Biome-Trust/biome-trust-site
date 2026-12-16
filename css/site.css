@@ -14,22 +14,33 @@
 }
 
 :root {
-  /* header height: 62px logo + 23px padding top and bottom */
-  --head-h: 108px;
-  --offwhite: #f4f5f4;   /* neutral off-white; the site has no beige */
-  --white: #ffffff;
-  --ink: #1f2120;
-  --ink-soft: #3b3f3b;
-  --ink-mute: #575b57;
-  --line: #e3e6e3;
+  /* Palette taken from the client's own build. The names on the left are this
+     site's; the hex values and the comments are his.
+       forest-900 #1f3d2f   forest-800 #2f4a3c   forest-700 #244b3a
+       paper #f7f6f1   sand #ece4d8   sage-600 #5e7f57   sage-200 #e3e6d6
+       olive-300 #c2c19a   ink #1e1e1e   body #4a4a4a   muted #8c8c8c
+       line #e0e2da   star #d4952a                                        */
+  --head-h: 96px;
 
-  --green: #5e6b4e;
-  --green-dark: #1e3a1f;
-  --green-mid: #2d5a2e;
-  --green-light: #4a7c4e;
-  --green-pale: #e8f0e8;
-  --sage: #849e8c;
-  --tan: #bebe8a;   /* the report's olive accent, not a gold */
+  --paper: #f7f6f1;        /* page ground, warm not grey */
+  --sand: #ece4d8;         /* the alternating band */
+  --white: #ffffff;
+  --offwhite: #f7f6f1;     /* kept as an alias so older rules still resolve */
+
+  --ink: #1e1e1e;
+  --ink-soft: #4a4a4a;
+  --ink-mute: #8c8c8c;
+  --line: #e0e2da;
+
+  --green-dark: #1f3d2f;   /* forest-900, the dark green */
+  --green-mid: #2f4a3c;    /* forest-800 */
+  --green-deep: #244b3a;   /* forest-700 */
+  --green: #5e7f57;        /* sage-600 */
+  --green-light: #5e7f57;
+  --green-pale: #e3e6d6;   /* sage-200 */
+  --sage: #8c8c8c;
+  --tan: #c2c19a;          /* olive-300 */
+  --star: #d4952a;
   --clay: #7a4e37;
 
   --serif: 'Tiempos Headline', Georgia, 'Times New Roman', serif;
@@ -37,10 +48,12 @@
   --sans: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
 
   --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-calm: cubic-bezier(.22, 1, .36, 1);
   --beat: 220ms;
+  --calm: .6s;
   --gut: clamp(20px, 5vw, 64px);
   --measure: 62ch;
-  --page: 1120px;
+  --page: 1152px;          /* his container-site, 72rem */
 }
 
 * { box-sizing: border-box; }
@@ -64,8 +77,9 @@ img { max-width: 100%; display: block; }
    Rhythm rule inherited from the report: never two full-bleed image bands back
    to back. An image band is always separated by a paper, soft or deep band. */
 .band { padding: clamp(56px, 9vh, 112px) var(--gut); }
-.band-paper { background: var(--white); }
-.band-soft { background: var(--offwhite); }
+.band-paper { background: var(--paper); }
+.band-soft { background: var(--sand); }
+.band-white { background: var(--white); }
 .band-deep  { background: var(--green-dark); color: #eef2ec; }
 .band-deep h1, .band-deep h2, .band-deep h3 { color: #fff; }
 .band-deep .lede { color: #cdd8cb; }
@@ -110,57 +124,77 @@ p { margin: 0 0 18px; }
 }
 .band-deep .note { color: #a9b8a7; }
 
-/* ---------- header ---------- */
+/* ---------- header ----------
+   His shape: logo left, a short nav centred, one filled button right. Paper
+   ground with a hairline under it, and the nav items are small and quiet so
+   the button is the only thing with weight. */
 .site-head {
   position: sticky; top: 0; z-index: 90;
-  background: rgba(244, 245, 244, .92);
+  background: rgba(247, 246, 241, .95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
 .site-head .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 20px;
-  /* the band's inner column is --page wide inside a --gut gutter, so the header
-     box is that width plus both gutters. The logo then starts on the same
-     vertical as the left-aligned text below it, at every width. */
+  display: flex; align-items: center; gap: 20px;
   max-width: calc(var(--page) + var(--gut) * 2);
   margin-inline: auto;
-  padding: 23px var(--gut);
+  padding: 17px var(--gut);
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 /* The supplied logo is a white PNG, made for the dark bands in the Impact Report.
    On the light header it has to be knocked back to ink. */
-.brand img { height: 62px; width: auto; filter: brightness(0); opacity: .86; }
-.brand span {
-  font-family: var(--serif); font-size: 17px; letter-spacing: .01em; color: var(--ink);
+.brand img { height: 46px; width: auto; filter: brightness(0); opacity: .9; }
+
+/* The nav takes the middle and centres itself regardless of how wide the
+   logo and the button are. */
+.site-nav {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(18px, 2.6vw, 38px);
+  flex: 1;
 }
-.site-nav { display: flex; align-items: center; gap: 28px; }
-.site-nav a {
-  font-size: 14.5px; color: var(--ink-soft); text-decoration: none;
-  padding: 4px 0; border-bottom: 1px solid transparent;
-  transition: color var(--beat) var(--ease), border-color var(--beat) var(--ease);
+.site-nav > a,
+.site-nav .nav-item > a {
+  font-size: 15px; color: var(--green-dark); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 0;
+  transition: color var(--beat) var(--ease), opacity var(--beat) var(--ease);
 }
-.site-nav a:hover { color: var(--green-mid); }
-.site-nav a[aria-current="page"] { color: var(--green-dark); border-bottom-color: var(--tan); }
+.site-nav > a:hover,
+.site-nav .nav-item > a:hover { opacity: .62; }
+.site-nav a[aria-current="page"] { font-weight: 600; }
+.site-nav .sub-chev { opacity: .5; }
+
+/* The filled button. In the nav flow on mobile, out on its own on desktop. */
+.head-cta, .nav-cta {
+  flex: none;
+  background: var(--green-dark); color: #fff;
+  font-size: 15px; font-weight: 500; text-decoration: none;
+  padding: 10px 22px; border-radius: 3px;
+  transition: background var(--beat) var(--ease);
+}
+.head-cta:hover, .nav-cta:hover { background: var(--green-mid); color: #fff; }
+.site-nav > a.nav-cta { display: none; }  /* .site-nav > a outranks a bare .nav-cta */
+
 .nav-toggle {
   display: none; background: none; border: 0; padding: 6px; cursor: pointer;
-  color: var(--ink); line-height: 0;
+  color: var(--green-dark); line-height: 0;
 }
 
-@media (max-width: 760px) {
-  :root { --head-h: 87px; }
-  .nav-toggle { display: block; }
+@media (max-width: 860px) {
+  :root { --head-h: 80px; }
+  .nav-toggle { display: block; margin-left: auto; }
+  .head-cta { display: none; }
+  .site-nav > a.nav-cta { display: block; margin-top: 14px; text-align: center; border-bottom: 0; color: #fff; }
   .site-nav {
     position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column; align-items: flex-start; gap: 0;
-    background: var(--white); border-bottom: 1px solid var(--line);
-    padding: 6px var(--gut) 14px;
+    flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    padding: 6px var(--gut) 18px;
     display: none;
   }
   .site-nav.open { display: flex; }
   .site-nav > a,
-  .site-nav .nav-item > a { width: 100%; padding: 11px 0; border-bottom: 1px solid var(--line); }
-  .site-nav > a:last-child { border-bottom: 0; }
+  .site-nav .nav-item > a { width: 100%; padding: 12px 0; border-bottom: 1px solid var(--line); }
   /* On mobile the dropdown is not a dropdown — the children sit indented
      under their parent, always open, so nothing needs tapping twice. */
   .nav-item { width: 100%; }
@@ -170,9 +204,8 @@ p { margin: 0 0 18px; }
     box-shadow: none; border: 0; background: none; padding: 0 0 6px;
     min-width: 0; border-bottom: 1px solid var(--line);
   }
-  .site-nav .subnav a { padding: 9px 0 9px 16px; font-size: 14px; border: 0; }
-  .nav-item:last-child .subnav { border-bottom: 0; }
-  .brand img { height: 41px; }
+  .site-nav .subnav a { padding: 10px 0 10px 16px; font-size: 14.5px; border: 0; color: var(--ink-soft); }
+  .brand img { height: 38px; }
 }
 
 /* ---------- page hero ---------- */
@@ -464,17 +497,30 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
    invite took its footer from, so all three Biome properties end the same way.
    Mark, signup and socials on the left; Explore and Our Initiatives on the
    right; a hairline over the address line. */
-.site-foot { background: #1c1c1c; color: #b4b4b4; padding: clamp(52px, 8vh, 84px) var(--gut); }
+.site-foot { background: var(--green-dark); color: rgba(255, 255, 255, .72); padding: clamp(46px, 7vh, 76px) var(--gut) clamp(34px, 5vh, 52px); }
+
+/* The three sister sites, as his footer opens. */
+.foot-sister {
+  display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 48px);
+  padding: 0 0 clamp(30px, 4.5vh, 46px);
+  margin: 0 0 clamp(30px, 4.5vh, 46px);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.foot-sister a {
+  font-size: 15px; color: rgba(255, 255, 255, .82); text-decoration: none;
+  transition: color var(--beat) var(--ease);
+}
+.foot-sister a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .site-foot .wrap { display: block; text-align: left; max-width: var(--page); margin: 0 auto; }
 
 .foot-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 90px); align-items: start; }
 .foot-logo { width: clamp(150px, 17vw, 200px); height: auto; margin: 0 0 30px; display: block; }
 
-.foot-cols { display: flex; gap: clamp(36px, 6vw, 86px); }
+.foot-cols { display: flex; flex-wrap: wrap; gap: clamp(28px, 4.5vw, 64px); }
 .foot-col { display: flex; flex-direction: column; gap: 12px; }
 .foot-col h3 { font-family: var(--sans); font-size: 14.5px; font-weight: 700; color: #fff; margin: 0 0 4px; }
-.foot-col a { font-size: 14.5px; color: #b4b4b4; text-decoration: none; transition: color var(--beat) var(--ease); }
-.foot-col a:hover { color: var(--sage); }
+.foot-col a { font-size: 14.5px; color: rgba(255, 255, 255, .72); text-decoration: none; transition: color var(--beat) var(--ease); }
+.foot-col a:hover { color: #fff; }
 
 /* The signup repeats the home page band's form on the dark ground. Scoped
    under .site-foot so it outranks the .nl-form rules wherever they sit. */
@@ -489,7 +535,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 .site-foot .nl-form input::placeholder { color: rgba(255, 255, 255, .45); }
 .site-foot .nl-form input:focus { outline: 2px solid var(--sage); outline-offset: 1px; border-color: transparent; }
 .site-foot .nl-btn { padding: 13px 24px; border-radius: 4px; font-size: 14.5px; }
-.site-foot .nl-status { color: #b4b4b4; font-size: 13.5px; margin: 12px 0 0; max-width: 420px; min-height: 0; }
+.site-foot .nl-status { color: rgba(255, 255, 255, .62); font-size: 13.5px; margin: 12px 0 0; max-width: 420px; min-height: 0; }
 /* The footer is still the dark band, so its error state needs a light red. */
 .site-foot .nl-status.is-error { color: #f0c9b4; }
 
@@ -519,9 +565,9 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
   border-top: 1px solid rgba(255, 255, 255, .12);
 }
 .foot-left { display: flex; flex-direction: column; gap: 6px; }
-.foot-copy { font-size: 13px; color: #a8a8a8; margin: 0; }
-.foot-addr { font-size: 13px; color: #a8a8a8; margin: 0; }
-.foot-meta { font-size: 12.5px; color: #8a8a8a; margin: 0; }
+.foot-copy { font-size: 13px; color: rgba(255, 255, 255, .55); margin: 0; }
+.foot-addr { font-size: 13px; color: rgba(255, 255, 255, .55); margin: 0; }
+.foot-meta { font-size: 12.5px; color: rgba(255, 255, 255, .45); margin: 0; }
 
 @media (max-width: 640px) {
   .foot-top { grid-template-columns: 1fr; row-gap: 56px; }
@@ -1006,4 +1052,168 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
   /* No sliding, and never folded away — the header just stays put. */
   .hero-top .site-head { transition: none; }
   .hero-top .site-head.hide { transform: none; }
+}
+
+/* ---------- home page, rebuilt on the client's own layout ----------
+   Hero: eyebrow, two-line serif title, lede, signup, follow row, and the three
+   latest issues in a rail on the right. His ground is flat paper; G asked for a
+   full-bleed photograph instead, so the hero carries its own image and the type
+   sits on a scrim over it. */
+.home-hero.hero-shot {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-top: calc(-1 * var(--head-h));
+  padding: calc(var(--head-h) + clamp(54px, 9vh, 112px)) var(--gut) clamp(54px, 9vh, 104px);
+}
+.hero-shot-media { position: absolute; inset: 0; z-index: -2; }
+.hero-shot-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Legible type over a bright aerial without washing the photograph out. */
+.home-hero.hero-shot::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(247, 246, 241, .97) 0%, rgba(247, 246, 241, .94) 46%,
+                            rgba(247, 246, 241, .88) 74%, rgba(247, 246, 241, .86) 100%),
+    linear-gradient(180deg, rgba(247, 246, 241, .55) 0%, rgba(247, 246, 241, 0) 24%,
+                            rgba(247, 246, 241, 0) 72%, rgba(247, 246, 241, .5) 100%);
+}
+
+.home-hero-grid {
+  max-width: var(--page); margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr);
+  gap: clamp(34px, 6vw, 88px); align-items: start;
+}
+.home-hero-main h1 {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(46px, 7.2vw, 92px); line-height: 1.02;
+  letter-spacing: -.015em; color: var(--green-dark);
+  margin: 10px 0 26px;
+}
+.home-lede { font-size: clamp(16.5px, 1.5vw, 19px); line-height: 1.6; color: var(--ink-soft); margin: 0 0 30px; max-width: 46ch; }
+
+.hero-form { display: flex; flex-wrap: wrap; gap: 12px; max-width: 520px; margin: 0; }
+.hero-form input {
+  flex: 1 1 230px; min-width: 0; padding: 15px 18px;
+  border: 1px solid var(--line); border-radius: 3px; background: var(--white);
+  color: var(--ink); font: inherit; font-size: 15.5px;
+}
+.hero-form input::placeholder { color: var(--ink-mute); }
+.hero-form input:focus { outline: 2px solid var(--green-dark); outline-offset: 1px; border-color: transparent; }
+.home-hero .nl-form .nl-btn {
+  padding: 15px 28px; border: 0; border-radius: 3px; cursor: pointer;
+  background: var(--green-dark); color: #fff;
+  font-family: var(--sans); font-size: 15px; font-weight: 500;
+  letter-spacing: 0; text-transform: none;
+  transition: background var(--beat) var(--ease);
+}
+.home-hero .nl-form .nl-btn:hover { background: var(--green-mid); }
+.hero-form-note { font-size: 14.5px; color: var(--ink-mute); margin: 14px 0 0; }
+
+.hero-follow { display: flex; align-items: center; gap: 15px; margin-top: 26px; color: var(--green-dark); }
+.hero-follow span { font-size: 14.5px; color: var(--ink-mute); margin-right: 3px; }
+.hero-follow a { color: var(--green-dark); line-height: 0; opacity: .85; transition: opacity var(--beat) var(--ease); }
+.hero-follow a:hover { opacity: 1; }
+
+/* The issues rail. Hairline between rows, his small-caps date over a serif title. */
+.home-issues { padding-top: 6px; }
+.issues-h {
+  font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--green);
+  margin: 0 0 6px;
+}
+.issue-row {
+  display: block; text-decoration: none; padding: 17px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+  transition: opacity var(--beat) var(--ease);
+}
+.issue-row:hover { opacity: .64; }
+.issue-row::after {
+  content: "↗"; position: absolute; right: 0; top: 17px;
+  font-size: 13px; color: var(--green); opacity: .7;
+}
+.issue-when {
+  font-size: 11.5px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase;
+  color: var(--green); margin: 0 0 5px;
+}
+.issue-row h3 { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--green-dark); margin: 0; line-height: 1.25; }
+.issues-all {
+  display: inline-block; margin-top: 18px; padding-top: 18px;
+  border-top: 1px solid var(--line); width: 100%;
+  font-size: 15px; color: var(--green-dark); text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.issues-all::after { content: " ↗"; font-size: 12px; }
+
+/* What we do */
+.section-h { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; color: var(--green-dark); margin: 0 0 34px; }
+.dogrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(22px, 3vw, 44px); }
+.docard { display: block; text-decoration: none; padding-top: 20px; border-top: 2px solid var(--green-dark); transition: opacity var(--beat) var(--ease); }
+.docard:hover { opacity: .66; }
+.docard h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--green-dark); margin: 0 0 9px; }
+.docard p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+.dolinks { display: flex; flex-wrap: wrap; gap: clamp(18px, 3vw, 40px); margin-top: clamp(34px, 5vh, 54px); }
+.dolinks a { font-size: 15.5px; color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+.dolinks a::after { content: " ↗"; font-size: 12px; }
+
+/* Full-bleed video banner */
+.vband { background: var(--green-dark); line-height: 0; }
+.vband-media { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 21 / 8; }
+
+@media (max-width: 900px) {
+  .home-hero-grid { grid-template-columns: 1fr; }
+  .home-issues { padding-top: 10px; }
+}
+@media (max-width: 680px) {
+  .vband-media { aspect-ratio: 4 / 3; }
+  .home-hero.hero-shot::after {
+    background: linear-gradient(180deg, rgba(247, 246, 241, .95) 0%, rgba(247, 246, 241, .9) 55%, rgba(247, 246, 241, .8) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vband-media { display: none; }
+  .vband { background: var(--green-dark) url("../video/home-hero-poster.jpg") center / cover no-repeat; aspect-ratio: 21 / 8; }
+}
+
+/* ---------- about page, rebuilt on the client's own layout ---------- */
+.page-open { padding-top: clamp(56px, 9vh, 118px); padding-bottom: clamp(50px, 8vh, 96px); }
+.page-h1 {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 60px); line-height: 1.08;
+  letter-spacing: -.012em; color: var(--green-dark);
+  margin: 0 0 30px; max-width: 20ch;
+}
+.page-lede { font-size: clamp(16.5px, 1.5vw, 19px); line-height: 1.62; color: var(--ink-soft); margin: 0; max-width: 58ch; }
+.page-lede a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+.section-link {
+  display: inline-block; margin: -20px 0 34px;
+  font-size: 15.5px; color: var(--green-dark);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* What we fund: small square image beside the words, his proportions. */
+.fundgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: clamp(26px, 3.4vw, 52px); }
+.fund { display: flex; gap: 18px; align-items: flex-start; }
+.fund img { width: 92px; height: 92px; object-fit: cover; border-radius: 2px; flex: none; }
+.fund h3 { font-family: var(--serif); font-size: 23px; font-weight: 600; color: var(--green-dark); margin: 0 0 8px; }
+.fund p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+
+/* The role line is back, because his page actually carries them. */
+.person .role { font-size: 13.5px; line-height: 1.4; color: var(--ink-mute); margin: 3px 0 0; }
+
+.affils { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.affil {
+  display: inline-block; padding: 9px 17px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--white);
+  font-size: 14.5px; color: var(--green-dark); text-decoration: none;
+  transition: border-color var(--beat) var(--ease);
+}
+a.affil:hover { border-color: var(--green); }
+
+.prosegrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: clamp(28px, 4vw, 60px); }
+.prose-item h3 { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--green-dark); margin: 0 0 11px; }
+.prose-item p { font-size: 15.5px; line-height: 1.62; color: var(--ink-soft); margin: 0; }
+.prose-item a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .fund img { width: 72px; height: 72px; }
 }
