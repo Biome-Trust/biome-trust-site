@@ -204,7 +204,7 @@ p { margin: 0 0 18px; }
     box-shadow: none; border: 0; background: none; padding: 0 0 6px;
     min-width: 0; border-bottom: 1px solid var(--line);
   }
-  .site-nav .subnav a { padding: 10px 0 10px 16px; font-size: 14.5px; border: 0; color: var(--ink-soft); }
+  .site-nav .subnav a { padding: 10px 0 10px 16px; font-size: 14.5px; border: 0; text-decoration: none; color: var(--ink-soft); }
   .brand img { height: 38px; }
 }
 
@@ -556,6 +556,85 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 .foot-copy { font-size: 13px; color: rgba(255, 255, 255, .55); margin: 0; }
 .foot-addr { font-size: 13px; color: rgba(255, 255, 255, .55); margin: 0; }
 .foot-meta { font-size: 12.5px; color: rgba(255, 255, 255, .45); margin: 0; }
+/* SIGN IN ------------------------------------------------------------------
+   His layout: form on the left, a pale card of what an account gets you on
+   the right. Stacks under 900px. */
+.signin-grid {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(36px, 6vw, 88px); align-items: start;
+}
+.signin .page-h1 { margin-bottom: 22px; max-width: 14ch; }
+.signin .page-lede { max-width: 46ch; }
+
+.signin-form { margin-top: clamp(30px, 5vh, 46px); max-width: 470px; }
+.signin-label {
+  display: block; font-size: 13.5px; font-weight: 600;
+  color: var(--ink); margin: 0 0 9px;
+}
+.signin-email {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 15px 17px; font: inherit; font-size: 16px;
+  color: var(--ink); background: var(--white);
+  border: 1px solid var(--line); border-radius: 4px;
+  transition: border-color var(--beat) var(--ease);
+}
+.signin-email::placeholder { color: var(--ink-mute); }
+.signin-email:focus { outline: none; border-color: var(--green); }
+.signin-form .btn { margin-top: 18px; }
+
+/* A rule with the word sitting in a gap in the middle of it. */
+.signin-or {
+  display: flex; align-items: center; gap: 16px;
+  max-width: 470px; margin: clamp(26px, 4vh, 36px) 0;
+  font-size: 14px; color: var(--ink-mute);
+}
+.signin-or::before, .signin-or::after {
+  content: ""; height: 1px; background: var(--line);
+}
+.signin-or::before { flex: 0 0 120px; }
+.signin-or::after { flex: 1 1 auto; }
+
+.signin-alts { display: flex; flex-wrap: wrap; gap: 12px; max-width: 470px; }
+.signin-alts .btn { display: inline-flex; align-items: center; gap: 9px; }
+.btn-ghost {
+  background: var(--white); color: var(--green-dark);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover { background: var(--green-pale); border-color: var(--green); }
+
+.signin-fine {
+  max-width: 540px; margin: clamp(26px, 4vh, 34px) 0 0;
+  font-size: 13px; line-height: 1.6; color: var(--ink-mute);
+}
+.signin-fine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.signin-fine a:hover { color: var(--green-dark); }
+
+.signin-card {
+  background: var(--green-pale); border-radius: 12px;
+  padding: clamp(28px, 3.6vw, 44px);
+}
+.signin-plant { display: block; width: 130px; height: auto; margin: 0 0 18px; }
+.signin-card h2 {
+  font-family: var(--serif); font-size: clamp(24px, 2.4vw, 30px); font-weight: 500;
+  color: var(--green-dark); margin: 0 0 22px; line-height: 1.15;
+}
+.signin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 15px; }
+.signin-list li {
+  position: relative; padding-left: 32px;
+  font-size: 15.5px; line-height: 1.45; color: var(--ink);
+}
+.signin-list li::before {
+  content: ""; position: absolute; left: 2px; top: 5px;
+  width: 15px; height: 9px;
+  border-left: 2px solid var(--green); border-bottom: 2px solid var(--green);
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .signin-grid { grid-template-columns: 1fr; }
+  .signin-card { order: 2; }
+}
+
 /* The horizon: contour lines that drift, with three harakeke standing on
    them. One self-contained SVG (the plant is embedded), so it is a single
    cached request and the animation runs without any JS. */
@@ -857,7 +936,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 }
 .subnav a {
   padding: 8px 18px; font-size: 14px; white-space: nowrap;
-  border-bottom: 0; color: var(--ink-soft);
+  border-bottom: 0; text-decoration: none; color: var(--ink-soft);
 }
 .subnav a:hover { background: var(--green-pale); color: var(--green-dark); }
 

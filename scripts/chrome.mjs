@@ -28,9 +28,9 @@ const NAV = [
   ['Newsletter', 'newsletter.html'],
 ];
 
-// The right-hand button. His says "Sign in"; this site has nowhere to sign in,
-// so it carries the same weight for the action this site does have.
-const CTA = ['Connect', 'connect.html'];
+// The right-hand button, as his build has it. Accounts live on Certified;
+// sign-in.html is the page that hands people over.
+const CTA = ['Sign in', 'sign-in.html'];
 
 // The three sister sites, as his footer lists them.
 const SISTER = [
