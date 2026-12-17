@@ -213,3 +213,98 @@ document.addEventListener('DOMContentLoaded', () => {
 
   apply();
 })();
+
+/* ---------------------------------------------------------------------------
+   Latest from the ecosystem.
+
+   data/ecosystem.json is built by scripts/ecosystem.mjs from the grantees' own
+   AT Protocol repos on the Certified PDS — the same source the client's build
+   reads. Rerun that script to refresh the feed.
+
+   The rail duplicates its cards once so the CSS animation can translate by half
+   its width and loop seamlessly. The copy is hidden from assistive tech.
+--------------------------------------------------------------------------- */
+(() => {
+  const section = document.getElementById('ecosystem');
+  const track = document.querySelector('[data-eco-track]');
+  if (!section || !track) return;
+
+  // Pages in newsletter/ sit one level down; the chrome script uses the same trick.
+  const root = document.querySelector('.brand')?.getAttribute('href') === '../index.html' ? '../' : '';
+
+  const when = (iso) => {
+    const d = new Date(iso);
+    if (Number.isNaN(+d)) return '';
+    return d.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short' });
+  };
+
+  const esc = (s) =>
+    String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const shot = (image, extra, more) => {
+    if (!image) return '';
+    const tag = `<img src="${esc(image.src)}" alt="" loading="lazy" decoding="async">`;
+    const badge = more > 0 ? `<span class="eco-more">+${more}</span>` : '';
+    return `<div class="eco-shot ${extra}">${tag}${badge}</div>`;
+  };
+
+  const card = (c) => {
+    const [a, b, d] = c.images;
+    const avatar = c.avatar
+      ? `<img class="eco-avatar" src="${esc(c.avatar)}" alt="" loading="lazy" decoding="async">`
+      : '<span class="eco-avatar eco-avatar-blank" aria-hidden="true"></span>';
+    const project = c.project ? `<p class="eco-project">Project: ${esc(c.project)}</p>` : '';
+    const body = c.body ? `<p class="eco-body">${esc(c.body)}</p>` : '';
+    const open = c.orgSite
+      ? `<a class="eco-card" href="${esc(c.orgSite)}" target="_blank" rel="noopener">`
+      : '<article class="eco-card">';
+    const close = c.orgSite ? '</a>' : '</article>';
+
+    return `${open}
+      <header class="eco-head">
+        ${avatar}
+        <div>
+          <p class="eco-who"><strong>${esc(c.org)}</strong> posted an update</p>
+          <p class="eco-when">${esc(when(c.date))}</p>
+        </div>
+      </header>
+      <div class="eco-shots">
+        ${shot(a, 'eco-shot-tall', 0)}
+        ${shot(b, 'eco-shot-wide', 0)}
+        ${shot(d, 'eco-shot-wide', c.more)}
+      </div>
+      <h3 class="eco-title">${esc(c.title)}</h3>
+      ${project}
+      ${body}
+    ${close}`;
+  };
+
+  fetch(`${root}data/ecosystem.json`, { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+    .then(({ cards }) => {
+      if (!cards?.length) return;
+
+      const markup = cards.map(card).join('');
+      track.innerHTML = markup;
+
+      // The second run is decoration, so keep it out of the accessibility tree
+      // and out of the tab order.
+      const copy = document.createElement('div');
+      copy.className = 'eco-run';
+      copy.setAttribute('aria-hidden', 'true');
+      copy.innerHTML = markup;
+      copy.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+
+      const first = document.createElement('div');
+      first.className = 'eco-run';
+      while (track.firstChild) first.append(track.firstChild);
+      track.append(first, copy);
+
+      section.hidden = false;
+      // Longer rails should not scroll faster, so pace it by card count.
+      track.style.setProperty('--eco-duration', `${cards.length * 11}s`);
+    })
+    .catch(() => {
+      /* No feed, no section. The rest of the page is unaffected. */
+    });
+})();

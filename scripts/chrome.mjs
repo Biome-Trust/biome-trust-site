@@ -48,13 +48,17 @@ const FOOT_COLS = [
     ['Contact', 'connect.html'],
   ]],
   ['Giving', [
-    ["Gifts we've made", 'gifts.html'],
+    // His wording. Note this site says "gifts" everywhere else, including the nav.
+    ["Grants we've made", 'gifts.html'],
     ['Our approach', 'our-work.html'],
   ]],
   ['Initiatives', [
     ['Mangaroa Farms', 'mangaroa-farms.html'],
     ['Earth Fellows', 'earth-fellows.html'],
     ['Ma Earth', 'ma-earth.html'],
+    // The sister sites sit under the initiatives they belong to, not in a row
+    // of their own above the fold of the footer.
+    ...SISTER,
   ]],
 ];
 
@@ -95,10 +99,6 @@ ${headNav}
 const FOOT = `
 <footer class="site-foot">
   <div class="wrap">
-    <nav class="foot-sister" aria-label="Biome ecosystem">
-${SISTER.map(([l, h]) => `      <a href="${h}" target="_blank" rel="noopener">${l}</a>`).join('\n')}
-    </nav>
-
     <div class="foot-top">
       <div class="foot-brand">
         <img class="foot-logo" src="img/biome-trust-logo.png" alt="Biome Trust">
@@ -143,6 +143,7 @@ ${items.map(([l, href]) => href.startsWith('http')
         <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust Aotearoa</p>
         <p class="foot-addr">52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
       </div>
+      <p class="foot-powered">Powered by <a href="https://certified.app" target="_blank" rel="noopener">Certified</a></p>
       <p class="foot-meta">Rewilding resources for planetary health and regeneration.</p>
     </div>
   </div>
