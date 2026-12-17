@@ -538,14 +538,14 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 .nl-btn:hover { background: #e9ece8; }
 .nl-form button[disabled] { opacity: .6; cursor: default; }
 
-.foot-social { display: flex; gap: 12px; }
+.foot-social { display: flex; gap: 20px; }
+/* Bare marks, no discs behind them. */
 .foot-social a {
-  width: 38px; height: 38px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(255, 255, 255, .07); color: #d0d0d0;
-  transition: background var(--beat) var(--ease), color var(--beat) var(--ease);
+  color: #d0d0d0;
+  transition: color var(--beat) var(--ease), opacity var(--beat) var(--ease);
 }
-.foot-social a:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+.foot-social a:hover { color: #fff; }
 
 .foot-bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 10px 28px;
