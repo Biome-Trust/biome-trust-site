@@ -90,7 +90,48 @@ The bulk is `earth-fellows.html` (10 cohort slots). The collaborator grid on `ab
 longer carries roles at all, so its two remaining placeholders are Matthew's philosophy
 paragraphs.
 
+## The ecosystem feed — the second build step
+
+`data/ecosystem.json` powers "Latest from the ecosystem" on the home page. It is
+generated, not hand-written. The source is the one the client's own build reads:
+each grantee keeps an AT Protocol repo on the Certified PDS at `certified.one`,
+and posts updates as `org.hypercerts.context.attachment` records with
+`contentType: "update"`. Images arrive either as inline image blocks in the body
+or in a top-level `content` array of blobs — most orgs use the second.
+
+```
+node scripts/ecosystem.mjs              refresh the feed
+node scripts/ecosystem.mjs --discover   rebuild data/ecosystem-orgs.json first
+```
+
+`--discover` walks the client's sitemap for org DIDs. Only needed when orgs are
+added, and it depends on his build being up. The ordinary run does not.
+
+This happens at build time on purpose. Seventy-odd repos is far too much to fetch
+on page load, and a static site has nowhere to cache it. The images themselves are
+hotlinked from the PDS and lazy-loaded, so they stay current between runs; the
+text does not. **The feed is a snapshot. Rerun the script to refresh it.**
+
+Cards with fewer than three pictures are skipped: the collage is a three-image
+layout and a short update renders as a gap.
+
 ## Gotchas
+
+- **`--sage` is sage-600, not grey.** It was left at `#8c8c8c` when the palette
+  was replaced from the client's build, which silently turned his green eyebrows
+  and small-caps labels grey across the site. Two rules deliberately do *not*
+  use it: the input placeholder and the footer's focus ring, both of which want
+  a neutral. Check those if you change the variable again.
+- **The home page's "What we do" sits on paper, not the sand band.** G asked for
+  the beige out of that section specifically. `band-soft` still alternates
+  elsewhere, so don't "fix" the inconsistency without asking.
+- **`Earth Fellows` is not `Earth School Aotearoa`.** The client's build lists
+  Earth School; this site has an Earth Fellows page and mentions Earth School
+  separately on `our-work.html` and `mangaroa-farms.html`. Matching his label
+  would point the wrong name at the wrong page.
+- **The footer says "Grants we've made", the nav says "Gifts we've made".** That
+  is deliberate as of this commit: G asked for his footer wording. The rest of
+  the site still says gifts. Unresolved, not a typo.
 - **The CTA band is `.band-deep` in the markup but renders white.** Every
   `.band-deep.cta-band` (all 38 pages) was flipped from deep green to white with ink text and
   a black button; the leaf photograph is the live site's own and was already a pale grey
