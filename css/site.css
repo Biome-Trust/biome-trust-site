@@ -1356,7 +1356,7 @@ a.org-card:hover { border-color: var(--green); }
 .section-h { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; color: var(--green-dark); margin: 0 0 clamp(34px, 5vw, 56px); }
 .dogrid {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 36px);
+  gap: clamp(10px, 1.2vw, 18px);
 }
 .docard { display: block; text-decoration: none; }
 .docard-shot {
@@ -1385,9 +1385,9 @@ a.org-card:hover { border-color: var(--green); }
 
 /* His contour drawing, sitting on the floor of the section. */
 #what-we-do { position: relative; padding-bottom: 0; overflow: hidden; }
-/* The four cards carry images now, so this section gets a wider measure
-   than the rest of the page: ~30% more width per column. */
-#what-we-do > .wrap { max-width: 1340px; }
+/* This section sits on the same measure as the hero and the ecosystem
+   heading below it, so every left edge on the page lines up. The columns get
+   their width from a tight gutter instead. */
 .wave { display: block; width: 100%; height: clamp(64px, 7vw, 144px); margin-top: clamp(40px, 6vh, 76px); object-fit: fill; }
 
 /* Latest from the ecosystem — a rail of grantee updates that walks itself left. */
