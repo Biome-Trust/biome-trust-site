@@ -31,11 +31,9 @@
     const grants = `${o.grants} grant${o.grants === 1 ? '' : 's'}`;
     const upd = o.updates
       ? `<span class="org-upd">${o.updates} update${o.updates === 1 ? '' : 's'}</span>` : '';
-    const href = o.url ? esc(o.url) : null;
-    const open = href
-      ? `<a class="org-card" href="${href}" target="_blank" rel="noopener">`
-      : `<div class="org-card">`;
-    const close = href ? '</a>' : '</div>';
+    // Every organisation has a profile page of its own.
+    const open = `<a class="org-card" href="orgs/${esc(o.slug)}.html">`;
+    const close = '</a>';
     return `<li>${open}
       <figure class="org-shot"><img src="img/grantees/${esc(o.slug)}.jpg" alt="" loading="lazy" decoding="async"></figure>
       <div class="org-body">

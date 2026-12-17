@@ -556,6 +556,109 @@ a.card:hover { transform: translateY(-2px); box-shadow: 3px 5px 12px rgba(30, 58
 .foot-copy { font-size: 13px; color: rgba(255, 255, 255, .55); margin: 0; }
 .foot-addr { font-size: 13px; color: rgba(255, 255, 255, .55); margin: 0; }
 .foot-meta { font-size: 12.5px; color: rgba(255, 255, 255, .45); margin: 0; }
+/* ORG PROFILE + APPLY ------------------------------------------------------
+   One page per organisation: the banner, their own words, what they have had
+   from Biome, and the updates they have posted on Certified. */
+.org-page .wrap { max-width: 860px; }
+.org-back { font-size: 14px; margin: 0 0 clamp(20px, 3vh, 30px); }
+.org-back a { color: var(--ink-mute); text-decoration: none; }
+.org-back a:hover { color: var(--green-dark); }
+
+.org-banner {
+  margin: 0 0 clamp(22px, 3.5vh, 34px);
+  aspect-ratio: 16 / 7; overflow: hidden;
+  border-radius: 10px; background: var(--green-pale);
+}
+.org-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.org-h1 { margin-bottom: 12px; max-width: none; }
+.org-lede { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; color: var(--ink-soft); margin: 0 0 clamp(26px, 4vh, 36px); max-width: 48ch; }
+
+.org-words { max-width: 62ch; margin: 0 0 clamp(24px, 3.5vh, 32px); }
+.org-words p { font-size: 16.5px; line-height: 1.65; color: var(--ink-soft); margin: 0 0 14px; }
+
+.org-links { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 20px; }
+.org-link {
+  display: inline-flex; align-items: baseline; gap: 2px;
+  font-size: 14.5px; color: var(--green-dark); text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.org-link:hover { border-bottom-color: var(--green); }
+
+.org-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(30px, 5vh, 44px); padding: 0; }
+.org-chips li {
+  padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--white);
+  font-size: 13.5px; color: var(--ink);
+}
+
+.org-sec { margin: 0 0 clamp(32px, 5vh, 48px); }
+.org-sec h2 {
+  font-family: var(--serif); font-size: clamp(21px, 2.1vw, 26px); font-weight: 500;
+  color: var(--green-dark); margin: 0 0 14px; line-height: 1.2;
+}
+.org-endorsed { font-size: 15.5px; color: var(--ink-soft); margin: 0; }
+
+.org-grants, .org-projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.org-grants li, .org-projects li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+  font-size: 15.5px; color: var(--ink);
+}
+.org-grants time { font-size: 14px; color: var(--ink-mute); }
+.org-amt { font-weight: 500; font-variant-numeric: tabular-nums; }
+.org-span { font-size: 13.5px; color: var(--ink-mute); margin: 12px 0 0; }
+
+.org-updates { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.up { padding: clamp(22px, 3.5vh, 30px) 0; border-bottom: 1px solid var(--line); }
+.up-meta { font-size: 13.5px; color: var(--ink-mute); margin: 0 0 8px; }
+.up-title {
+  font-family: var(--serif); font-size: clamp(19px, 1.9vw, 23px); font-weight: 500;
+  color: var(--green-dark); margin: 0 0 7px; line-height: 1.25;
+}
+.up-project { font-size: 13.5px; color: var(--ink-mute); margin: 0 0 12px; }
+.up-body { font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+.up-shots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.up-shots img {
+  width: 150px; height: 150px; object-fit: cover;
+  border-radius: 8px; background: var(--green-pale); display: block;
+}
+
+/* Apply: the three steps, with a rule running between them. */
+.apply .page-lede { max-width: 60ch; }
+.apply-steps {
+  list-style: none; margin: clamp(36px, 6vh, 56px) 0 clamp(32px, 5vh, 44px); padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px);
+}
+.apply-step { position: relative; }
+.apply-no {
+  display: grid; place-items: center; width: 46px; height: 46px;
+  border: 1px solid var(--green); border-radius: 50%;
+  font-family: var(--serif); font-size: 19px; color: var(--green);
+  margin-bottom: 18px; background: var(--paper);
+}
+/* The arrow between one step and the next. */
+.apply-step + .apply-step .apply-no::before {
+  content: ""; position: absolute; right: calc(100% + 14px); top: 23px;
+  width: calc(100% - 46px); height: 1px; background: var(--green);
+}
+.apply-step + .apply-step .apply-no::after {
+  content: ""; position: absolute; right: calc(100% + 12px); top: 19.5px;
+  border: 4px solid transparent; border-left-color: var(--green);
+}
+.apply-step h2 {
+  font-family: var(--serif); font-size: clamp(20px, 2vw, 25px); font-weight: 500;
+  color: var(--green-dark); margin: 0 0 9px; line-height: 1.2;
+}
+.apply-step p { font-size: 15.5px; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+.apply-fine { font-size: 14px; color: var(--ink-mute); margin: 18px 0 0; max-width: 62ch; }
+
+@media (max-width: 760px) {
+  .apply-steps { grid-template-columns: 1fr; gap: 26px; }
+  .apply-step + .apply-step .apply-no::before,
+  .apply-step + .apply-step .apply-no::after { display: none; }
+  .up-shots img { width: 108px; height: 108px; }
+}
+
 /* GRANTS DIRECTORY ---------------------------------------------------------
    His page: headline figures, an Aotearoa / Worldwide switch, theme chips,
    and a List or Map view. The figures are cards here. */

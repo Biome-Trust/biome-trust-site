@@ -17,8 +17,9 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const NAV = [
   ['About', 'about.html'],
   ['Giving', 'gifts.html', [
-    ["Gifts we've made", 'gifts.html'],
+    ["Grants we've made", 'gifts.html'],
     ['Our approach', 'our-work.html'],
+    ['Apply for funding', 'apply.html'],
   ]],
   ['Initiatives', 'our-work.html', [
     ['Mangaroa Farms', 'mangaroa-farms.html'],
@@ -48,16 +49,16 @@ const FOOT_COLS = [
     ['Contact', 'connect.html'],
   ]],
   ['Giving', [
-    // His wording. Note this site says "gifts" everywhere else, including the nav.
     ["Grants we've made", 'gifts.html'],
     ['Our approach', 'our-work.html'],
+    ['Apply for funding', 'apply.html'],
   ]],
   // The three initiative pages are one click away in the header dropdown, so
   // the footer column names the sister sites rather than listing both.
   ['Initiatives', SISTER],
 ];
 
-const SUBDIRS = ['newsletter'];
+const SUBDIRS = ['newsletter', 'orgs'];
 
 // Marks a link that leaves this site, as his footer does.
 const extArrow =
